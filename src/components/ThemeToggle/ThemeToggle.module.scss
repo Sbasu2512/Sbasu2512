@@ -1,6 +1,6 @@
 @use "../../styles/variables" as v;
 
-// Same footprint as Nav's .logo (40x40, circular) since it sits in the same slot — see Nav.tsx.
+// Same 40x40 footprint as the brand logo slot in Nav.tsx.
 .toggle {
   flex: 0 0 auto;
   display: grid;
@@ -18,4 +18,26 @@
   &:active { transform: scale(0.96); }
 
   svg { display: block; }
+}
+
+// Light theme: a raised soft button that presses in.
+:global([data-gtheme="light"]) .toggle {
+  border-color: transparent;
+  background: var(--neu-base);
+  box-shadow: var(--neu-raised-sm);
+  transition: box-shadow 150ms ease;
+
+  &:hover { transform: none; }
+  &:active { transform: none; box-shadow: var(--neu-inset-sm); }
+}
+
+// Dark (OLED): a ghost button — hairline border that lightens on hover, no scale jump.
+:global([data-gtheme="dark"]) .toggle {
+  border-color: var(--oled-border-hover);
+  background: transparent;
+  color: var(--oled-heading);
+  transition: border-color 150ms ease;
+
+  &:hover { transform: none; border-color: var(--oled-text); }
+  &:active { transform: none; }
 }

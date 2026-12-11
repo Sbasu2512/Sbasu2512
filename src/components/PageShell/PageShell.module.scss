@@ -102,3 +102,91 @@
     background: linear-gradient(0deg, rgba(5, 7, 12, 0.5) 0, rgba(5, 7, 12, 0) 110px);
   }
 }
+
+// ---------------------------------------------------------------------------
+// Neumorphic light theme (theme/gradientThemes.ts → "light"). Only matches
+// when gradient mode AND the light theme are active — the dark theme and the
+// WebGL pages never see any of this. Component-specific rules live beside
+// each component under [data-gtheme="light"].
+// ---------------------------------------------------------------------------
+.page[data-gtheme="light"] {
+  color: var(--neu-text);
+  font-family: var(--th-font);
+
+  // Beats the per-component font-family (Handjet) without touching those files.
+  * { font-family: var(--th-font); }
+
+  :is(h1, h2, h3) {
+    color: var(--neu-heading);
+    font-weight: 600;
+  }
+
+  :focus-visible {
+    outline: var(--th-focus-width) solid var(--th-focus);
+    outline-offset: var(--th-focus-offset);
+  }
+
+  footer > div {
+    box-shadow: var(--neu-raised-sm);
+    color: var(--th-footer-ink);
+  }
+
+  @media (min-width: 768px) {
+    header nav { box-shadow: var(--th-chrome-shadow); }
+  }
+
+  // The mobile menu is a full-width panel (dark by default) — give it the base surface.
+  @media (max-width: 767px) {
+    header nav {
+      background: var(--th-menu-bg);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: var(--neu-raised);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Dark Mode (OLED) (theme/gradientThemes.ts → "dark"). True-black surfaces with 1px
+// grey-blue borders, light grey body text, white headings. The neon accents (green /
+// blue / gold / purple) and their glow live on individual components, never on body
+// text. Only matches in gradient mode with the dark theme active.
+// ---------------------------------------------------------------------------
+.page[data-gtheme="dark"] {
+  color: var(--oled-text);
+  font-family: var(--th-font);
+
+  // Beats the per-component font-family (Handjet) without touching those files.
+  * { font-family: var(--th-font); }
+
+  :is(h1, h2, h3) {
+    color: var(--oled-heading);
+    font-weight: 700;
+  }
+
+  :focus-visible {
+    outline: var(--th-focus-width) solid var(--th-focus);
+    outline-offset: var(--th-focus-offset);
+  }
+
+  footer > div {
+    color: var(--th-footer-ink);
+    box-shadow: none;
+  }
+
+  // The active / hovered link's underline is a neon accent, so it gets the glow.
+  header nav a::after {
+    background: var(--oled-green);
+    box-shadow: 0 0 8px rgba(57, 255, 20, 0.6);
+  }
+
+  // The mobile menu is a full-width panel — true black with a hairline under it.
+  @media (max-width: 767px) {
+    header nav {
+      background: var(--th-menu-bg);
+      border-bottom: 1px solid var(--oled-border);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+}

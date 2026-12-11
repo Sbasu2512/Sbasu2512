@@ -33,7 +33,7 @@
       "end_date": "Dec 2025",
       "position": "Senior Software Engineer",
       "client": "Logitech Pvt Ltd",
-      "responsibilities": "adept at building reusable UI components using React.js, Redux, and SCSS, with a strong focus on code reliability through extensive unit and acceptance testing. Proficient in JavaScript fundamentals, modern CSS layouts (Flexbox, Grid), and animations, consistently delivering optimized user experiences aligned with product goals. Demonstrates strong ownership, leveraging robust CS fundamentals and version control (Git/GitHub) to produce understandable, maintainable, and high-performing software."
+      "responsibilities": "Adept at building reusable UI components using React.js, Redux, and SCSS, with a strong focus on code reliability through extensive unit and acceptance testing. Proficient in JavaScript fundamentals, modern CSS layouts (Flexbox, Grid), and animations, consistently delivering optimized user experiences aligned with product goals. Demonstrates strong ownership, leveraging robust CS fundamentals and version control (Git/GitHub) to produce understandable, maintainable, and high-performing software."
     },
     {
       "company_name": "NexSemi System Pvt Ltd",
@@ -163,116 +163,136 @@
   ],
   "skills": [
     {
-      "name": "HTML 5",
-      "icon": "/assets/svg/html5-brands-solid.svg"
+      "category": "Frontend",
+      "items": [
+        {
+          "name": "HTML 5",
+          "icon": "/assets/svg/html5-brands-solid.svg"
+        },
+        {
+          "name": "CSS 3",
+          "icon": "/assets/svg/css3-alt-brands-solid.svg"
+        },
+        {
+          "name": "SASS",
+          "icon": "/assets/svg/sass-brands-solid.svg"
+        },
+        {
+          "name": "JavaScript",
+          "icon": "/assets/svg/js-brands-solid.svg"
+        },
+        {
+          "name": "TypeScript",
+          "icon": "/assets/svg/icons8-typescript.svg"
+        },
+        {
+          "name": "React JS",
+          "icon": "/assets/svg/icons8-react.svg"
+        },
+        {
+          "name": "Next JS",
+          "icon": "/assets/svg/next.svg"
+        },
+        {
+          "name": "Angular JS",
+          "icon": "/assets/svg/angular-brands-solid.svg"
+        },
+        {
+          "name": "Redux",
+          "icon": "/assets/svg/icons8-redux.png"
+        },
+        {
+          "name": "RxJs",
+          "icon": "/assets/svg/RxJs_Logo_Basic.svg"
+        },
+        {
+          "name": "jQuery",
+          "icon": "/assets/svg/icons8-jquery.svg"
+        },
+        {
+          "name": "Ajax",
+          "icon": "/assets/svg/xml-dummy.svg"
+        },
+        {
+          "name": "Axios",
+          "icon": "/assets/svg/axios-icon.svg"
+        }
+      ]
     },
     {
-      "name": "CSS 3",
-      "icon": "/assets/svg/css3-alt-brands-solid.svg"
+      "category": "Backend",
+      "items": [
+        {
+          "name": "Node JS",
+          "icon": "/assets/svg/node-brands-solid.svg"
+        },
+        {
+          "name": "Express JS",
+          "icon": "/assets/svg/icons8-express-js.svg"
+        },
+        {
+          "name": "EJS",
+          "icon": "/assets/svg/icons8-ejs.svg"
+        },
+        {
+          "name": "Python",
+          "icon": "/assets/svg/python-brands-solid.svg"
+        },
+        {
+          "name": "Java",
+          "icon": "/assets/svg/java-brands-solid.svg"
+        },
+        {
+          "name": "gRPC",
+          "icon": "/assets/svg/grpc-seeklogo.svg"
+        }
+      ]
     },
     {
-      "name": "SASS",
-      "icon": "/assets/svg/sass-brands-solid.svg"
+      "category": "Database",
+      "items": [
+        {
+          "name": "MySQL",
+          "icon": "/assets/svg/icons8-mysql.svg"
+        },
+        {
+          "name": "PostGre SQL",
+          "icon": "/assets/svg/icons8-postgresql.svg"
+        },
+        {
+          "name": "Mongo Db",
+          "icon": "/assets/svg/mongodb-icon.svg"
+        },
+        {
+          "name": "Firebase",
+          "icon": "/assets/svg/icons8-firebase.svg"
+        }
+      ]
     },
     {
-      "name": "jQuery",
-      "icon": "/assets/svg/icons8-jquery.svg"
-    },
-    {
-      "name": "JavaScript",
-      "icon": "/assets/svg/js-brands-solid.svg"
-    },
-    {
-      "name": "Express JS",
-      "icon": "/assets/svg/icons8-express-js.svg"
-    },
-    {
-      "name": "React JS",
-      "icon": "/assets/svg/icons8-react.svg"
-    },
-    {
-      "name": "Next JS",
-      "icon": "/assets/svg/next.svg"
-    },
-    {
-      "name": "Node JS",
-      "icon": "/assets/svg/node-brands-solid.svg"
-    },
-    {
-      "name": "EJS",
-      "icon": "/assets/svg/icons8-ejs.svg"
-    },
-    {
-      "name": "Java",
-      "icon": "/assets/svg/java-brands-solid.svg"
-    },
-    {
-      "name": "MySQL",
-      "icon": "/assets/svg/icons8-mysql.svg"
-    },
-    {
-      "name": "Firebase",
-      "icon": "/assets/svg/icons8-firebase.svg"
-    },
-    {
-      "name": "Redux",
-      "icon": "/assets/svg/icons8-redux.png"
-    },
-    {
-      "name": "BitBucket",
-      "icon": "/assets/svg/bitbucket-brands-solid.svg"
-    },
-    {
-      "name": "GitHub",
-      "icon": "/assets/svg/github-brands-solid.svg"
-    },
-    {
-      "name": "TypeScript",
-      "icon": "/assets/svg/icons8-typescript.svg"
-    },
-    {
-      "name": "Angular JS",
-      "icon": "/assets/svg/angular-brands-solid.svg"
-    },
-    {
-      "name": "PostGre SQL",
-      "icon": "/assets/svg/icons8-postgresql.svg"
-    },
-    {
-      "name": "Python",
-      "icon": "/assets/svg/python-brands-solid.svg"
-    },
-    {
-      "name": "Anaconda",
-      "icon": "/assets/svg/icons8-anaconda.svg"
-    },
-    {
-      "name": "gRPC",
-      "icon": "/assets/svg/grpc-seeklogo.svg"
-    },
-    {
-      "name": "RxJs",
-      "icon": "/assets/svg/RxJs_Logo_Basic.svg"
-    },
-    {
-      "name": "Cypress",
-      "icon": "/assets/svg/cypress.svg"
-    },
-    {
-      "name": "StoryBook",
-      "icon": "/assets/svg/storybook-icon.svg"
-    },
-    {
-      "name": "Ajax",
-      "icon": "/assets/svg/xml-dummy.svg"
-    },
-    {
-      "name": "Axios",
-      "icon": "/assets/svg/axios-icon.svg"
-    },
-    {
-      "name": "Mongo Db",
-      "icon": "/assets/svg/mongodb-icon.svg"
+      "category": "Testing & Tools",
+      "items": [
+        {
+          "name": "Cypress",
+          "icon": "/assets/svg/cypress.svg"
+        },
+        {
+          "name": "StoryBook",
+          "icon": "/assets/svg/storybook-icon.svg"
+        },
+        {
+          "name": "GitHub",
+          "icon": "/assets/svg/github-brands-solid.svg"
+        },
+        {
+          "name": "BitBucket",
+          "icon": "/assets/svg/bitbucket-brands-solid.svg"
+        },
+        {
+          "name": "Anaconda",
+          "icon": "/assets/svg/icons8-anaconda.svg"
+        }
+      ]
     }
   ],
   "nav": [

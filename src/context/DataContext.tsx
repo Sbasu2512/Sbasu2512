@@ -23,7 +23,6 @@ function isIndiaLocation(location: string): boolean {
 
 export function DataProvider({ children }: { children: ReactNode }) {
   const region = useRegion();
-
   const value = useMemo<DataContextValue>(() => {
     const phoneNumber = region === "us-ca" ? info.locale.na_phone : info.locale.default_phone;
 

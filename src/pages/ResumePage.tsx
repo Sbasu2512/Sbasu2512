@@ -75,7 +75,7 @@ export default function ResumePage() {
               phonePdf={phoneNumber}
               email={info.personal.email}
               location={`${info.personal.location}, India`}
-              skills={info.skills}
+              skills={info.skills.flatMap((group) => group.items)}
               githubUrl={info.personal.github_url || GITHUB_URL_FALLBACK}
             />
           </aside>

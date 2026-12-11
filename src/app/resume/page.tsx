@@ -196,7 +196,7 @@ function Sidebar({
 
             <SidebarSection title="Technical Skills">
                 <div className="skill-list">
-                    {data.skills.map((skill: Skill) => (
+                    {data.skills.flatMap((group) => group.items).map((skill: Skill) => (
                         <div
                             className="skill-item"
                             key={skill.name}

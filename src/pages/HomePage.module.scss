@@ -10,8 +10,11 @@
 
 .card {
   max-width: 560px;
-  padding: clamp(24px, 4vw, 40px);
+  padding: clamp(22px, 4vw, 40px);
   @include t.themed-glass(rgba(10, 8, 6, 0.5), 22px);
+
+  @include v.respond(big-24) { max-width: 680px; padding: 48px; }
+  @include v.respond(big-32) { max-width: 880px; padding: 64px; }
 }
 
 .eyebrow {
@@ -38,6 +41,10 @@
   font-size: clamp(17px, 2.4vw, 24px);
   color: v.$color-accent;
   min-height: 1.4em;
+  overflow-wrap: anywhere; // long typed phrases must wrap, not push the card wider than a phone
+
+  @include v.respond(big-24) { font-size: 28px; }
+  @include v.respond(big-32) { font-size: 36px; }
 }
 
 .caret {
@@ -54,38 +61,48 @@
 .socials {
   margin-top: 22px;
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
+
+  @include v.respond(big-32) { margin-top: 32px; gap: 18px; }
 
   a {
     display: grid;
     place-items: center;
-    width: 38px; height: 38px;
+    width: 40px; height: 40px; // ≥ 40px tap target on touch screens
     border-radius: 50%;
+    @include v.respond(big-32) { width: 56px; height: 56px; svg { width: 26px; height: 26px; } }
     color: v.$color-ink;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid v.$color-edge;
     transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
 
-    &:hover { background: v.$color-accent; color: #1a1206; transform: translateY(-2px); }
+    @media (hover: hover) {
+      &:hover { background: v.$color-accent; color: #1a1206; transform: translateY(-2px); }
+    }
   }
 }
 
 // ---------------------------------------------------------------------------
 // Gradient (no-WebGL) landing — Figma node 4122:58: a 498×252 pill card sitting
-// bottom-left, centred text, plain icons. Text colour follows the active theme.
+// centred on the screen, centred text, plain icons. Text colour follows the active theme.
 // ---------------------------------------------------------------------------
 :global([data-mode="gradient"]) {
+  // Card centred both ways in the space between the nav and the footer.
   .hero {
     max-width: none;
     margin: 0;
-    align-items: flex-end;
-    padding-left: clamp(18px, 3.6vw, 51px);
-    padding-bottom: clamp(24px, 6vh, 64px);
+    align-items: center;
+    justify-content: center;
+    padding-inline: clamp(18px, 3.6vw, 51px);
   }
 
   .card {
     width: min(498px, 100%);
     text-align: center;
+
+    @include v.respond(big-24) { width: min(620px, 100%); }
+    @include v.respond(big-32) { width: min(820px, 100%); }
   }
 
   .eyebrow { color: var(--th-ink-dim); }
@@ -99,9 +116,46 @@
       color: var(--th-ink);
       background: transparent;
       border-color: transparent;
-      width: 32px; height: 32px;
+      width: 40px; height: 40px;
 
-      &:hover { background: var(--th-chrome-bg); color: var(--th-ink); }
+      @media (hover: hover) {
+        &:hover { background: var(--th-chrome-bg); color: var(--th-ink); }
+      }
+    }
+  }
+}
+
+// Light theme: soft raised card and round buttons that press in.
+:global([data-gtheme="light"]) {
+  .card { padding: clamp(2rem, 4vw, 40px); }
+  .name { font-size: var(--th-heading-size); }
+  .eyebrow { color: var(--neu-text); }
+
+  .socials a {
+    background: var(--neu-base);
+    box-shadow: var(--neu-raised);
+    transition: box-shadow 150ms ease;
+
+    @media (hover: hover) {
+      &:hover { background: var(--neu-base); transform: none; }
+    }
+    &:active { box-shadow: var(--neu-inset); }
+  }
+}
+
+// Dark (OLED): the typed line is the page's glowing accent; social icons are ghost buttons.
+:global([data-gtheme="dark"]) {
+  .typed { color: var(--oled-green); text-shadow: var(--oled-glow); }
+  .caret { background: var(--oled-green); box-shadow: 0 0 8px rgba(57, 255, 20, 0.6); }
+
+  .socials a {
+    color: var(--oled-heading);
+    background: transparent;
+    border: 1px solid var(--oled-border-hover);
+    transition: border-color 150ms ease;
+
+    @media (hover: hover) {
+      &:hover { background: transparent; color: var(--oled-heading); transform: none; border-color: var(--oled-green); }
     }
   }
 }

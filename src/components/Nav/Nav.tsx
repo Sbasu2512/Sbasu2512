@@ -16,14 +16,27 @@ export default function Nav() {
   // Everything else renders in the evenly-spaced pill — add or remove an
   // entry in info.nav (any kind other than "icon") and this list re-flows
   // with no other code changes.
+  const brand = info.nav.find((item) => item.kind === "brand");
   const items = info.nav.filter((item) => item.kind !== "icon");
 
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
         {mode === "gradient" ? (
-          // Gradient mode has no logo at all — the theme toggle takes its slot instead.
-          <ThemeToggle />
+          // Gradient mode: the brand logo takes the left slot; the theme toggle
+          // takes the logo's old place in the links row (see below).
+          brand && (
+            <RouterNavLink
+              to={home?.path ?? "/"}
+              className={[styles.brandPill, styles.brandSlot, styles.brandLink].join(" ")}
+              aria-label={`${info.personal.name} — home`}
+              title="Home"
+              end
+              onClick={() => setOpen(false)}
+            >
+              <img src="/logo.ico" alt="" width={20} height={20} />
+            </RouterNavLink>
+          )
         ) : (
           !onLanding && (
             <RouterNavLink to={home?.path ?? "/"} className={styles.logo} aria-label={`${info.personal.name} — home`} onClick={() => setOpen(false)}>
@@ -35,9 +48,13 @@ export default function Nav() {
         <nav className={[styles.links, open ? styles.open : ""].join(" ")} aria-label="Primary">
           {items.map((item) =>
             item.kind === "brand" ? (
+              mode === "gradient" ? (
+                <ThemeToggle key={item.id} />
+              ) : (
               <span key={item.id} className={styles.brandPill} title={`${item.label} — coming soon`} aria-hidden="true">
                 <img src="/logo.ico" alt="" width={20} height={20} />
               </span>
+              )
             ) : (
               <RouterNavLink
                 key={item.id}

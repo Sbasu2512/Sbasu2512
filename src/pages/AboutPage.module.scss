@@ -4,8 +4,12 @@
 .card {
   max-width: var(--th-card-maxw, 780px);
   margin: 0 auto;
-  padding: clamp(22px, 4vw, 40px);
+  padding: clamp(20px, 4vw, 40px);
   @include t.themed-glass(rgba(6, 10, 8, 0.62));
+
+  // Big monitors: grow with the screen (the gradient theme pins --th-card-maxw, which still wins).
+  @include v.respond(big-24) { max-width: var(--th-card-maxw, 1040px); padding: 52px; }
+  @include v.respond(big-32) { max-width: var(--th-card-maxw, 1400px); padding: 72px; }
 }
 
 .heading {
@@ -19,9 +23,16 @@
   color: t.ink();
   font-size: 15px;
   line-height: 1.75;
+  overflow-wrap: break-word;
+
+  @include v.respond(big-24) { font-size: 18px; }
+  @include v.respond(big-32) { font-size: 24px; }
 
   p {
     margin: 0 0 16px;
     &:last-child { margin-bottom: 0; }
   }
 }
+
+// Light theme: body copy is the softer text colour, headings stay darker.
+:global([data-gtheme="light"]) .copy { color: var(--neu-text); }

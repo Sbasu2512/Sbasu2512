@@ -15,7 +15,8 @@
 
   @include v.respond(tablet) { grid-template-columns: repeat(2, 1fr); }
   @include v.respond(laptop) { grid-template-columns: repeat(3, 1fr); }
-  @include v.respond(big-24) { grid-template-columns: repeat(4, 1fr); }
+  @include v.respond(big-24) { grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  @include v.respond(big-32) { grid-template-columns: repeat(5, 1fr); gap: 30px; }
 }
 
 .card {
@@ -26,14 +27,28 @@
   gap: 10px;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+  min-width: 0;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    }
   }
+
+  @include v.respond(big-32) { padding: 30px; gap: 14px; }
 }
 
-.name { font-size: 16.5px; }
-.desc { margin: 0; font-size: 13px; line-height: 1.6; color: t.ink-dim(); flex: 1; }
+.name {
+  font-size: 16.5px; overflow-wrap: anywhere;
+  @include v.respond(big-24) { font-size: 19px; }
+  @include v.respond(big-32) { font-size: 25px; }
+}
+.desc {
+  margin: 0; font-size: 13px; line-height: 1.6; color: t.ink-dim(); flex: 1;
+  @include v.respond(big-24) { font-size: 15px; }
+  @include v.respond(big-32) { font-size: 20px; }
+}
 
 .stack {
   display: flex;
@@ -46,6 +61,8 @@
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.08);
     color: t.ink-dim();
+
+    @include v.respond(big-32) { font-size: 15px; padding: 5px 12px; }
   }
 }
 
@@ -60,15 +77,18 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 14px;
+  padding: 9px 16px; // comfortable tap target on touch screens
   border-radius: 999px;
   font-size: 12px;
+  @include v.respond(big-32) { font-size: 17px; padding: 12px 24px; }
   font-weight: 600;
   color: #fff;
   text-decoration: none;
   transition: filter 0.2s ease, transform 0.2s ease;
 
-  &:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  @media (hover: hover) {
+    &:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  }
 }
 .liveBtn { background: rgba(87, 199, 133, 0.6); }
 .repoBtn { background: rgba(253, 29, 29, 0.6); }
@@ -91,4 +111,81 @@
   .stack span { background: var(--th-chrome-bg); }
   .liveBtn { background: #1f7a4a; }
   .repoBtn { background: #b3261e; }
+}
+
+// Light theme: raised cards, pastel tag chips, soft buttons that press in.
+:global([data-gtheme="light"]) {
+  .card {
+    padding: 2rem;
+
+    @media (hover: hover) {
+      &:hover { transform: none; box-shadow: var(--th-card-shadow); }
+    }
+  }
+
+  .stack span {
+    background: var(--neu-blue);
+    color: var(--neu-heading);
+    box-shadow: var(--neu-raised-sm);
+  }
+
+  .liveBtn, .repoBtn {
+    background: var(--neu-base);
+    color: var(--neu-heading);
+    border-radius: 3.5rem;
+    box-shadow: var(--neu-raised);
+    transition: box-shadow 150ms ease;
+
+    @media (hover: hover) {
+      &:hover { filter: none; transform: none; }
+    }
+    &:active { box-shadow: var(--neu-inset); }
+  }
+  .liveBtn { color: var(--neu-accent-text); }
+}
+
+// Dark (OLED): black cards that only change border colour on hover; each tech chip gets its own
+// accent; "Live" is the one solid neon button, "Repo" the ghost one.
+:global([data-gtheme="dark"]) {
+  .card {
+    padding: 1.5rem;
+    transition: border-color 150ms ease;
+
+    @media (hover: hover) {
+      &:hover { transform: none; box-shadow: none; border-color: var(--oled-border-hover); }
+    }
+  }
+
+  .stack span {
+    background: transparent;
+    border: 1px solid var(--oled-border);
+    color: var(--oled-green);
+
+    &:nth-child(4n + 2) { color: var(--oled-blue); }
+    &:nth-child(4n + 3) { color: var(--oled-gold); }
+    &:nth-child(4n) { color: var(--oled-purple); }
+  }
+
+  .liveBtn, .repoBtn {
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    transition: border-color 150ms ease, filter 150ms ease;
+
+    @media (hover: hover) {
+      &:hover { transform: none; }
+    }
+  }
+  .liveBtn {
+    background: var(--oled-green);
+    color: var(--oled-black);
+    box-shadow: var(--oled-glow-box);
+    @media (hover: hover) { &:hover { filter: brightness(1.1); } }
+  }
+  .repoBtn {
+    background: transparent;
+    border-color: var(--oled-border-hover);
+    color: var(--oled-heading);
+    box-shadow: none;
+    @media (hover: hover) { &:hover { filter: none; border-color: var(--oled-text); } }
+  }
 }

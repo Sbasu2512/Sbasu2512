@@ -12,6 +12,9 @@
   position: relative;
   max-width: var(--th-card-maxw, 820px);
   margin: 0 auto;
+
+  @include v.respond(big-24) { max-width: var(--th-card-maxw, 1040px); }
+  @include v.respond(big-32) { max-width: var(--th-card-maxw, 1400px); }
   @include t.themed-glass(rgba(8, 9, 16, 0.6));
   overflow: hidden;
 }
@@ -22,7 +25,11 @@
   padding: 26px clamp(18px, 4vw, 34px);
   position: relative;
 
+  // Phones in landscape are short — keep the card from filling the whole viewport.
+  @media (max-height: 500px) { max-height: 62vh; }
   @include v.respond(laptop) { max-height: min(60vh, 600px); }
+  @include v.respond(big-24) { max-height: min(62vh, 760px); padding: 34px 42px; }
+  @include v.respond(big-32) { max-height: min(64vh, 1000px); padding: 48px 60px; }
 }
 
 .timelineRail {
@@ -59,11 +66,26 @@
   color: t.ink-dim();
   letter-spacing: 0.02em;
   flex-wrap: wrap;
+  @include v.respond(big-24) { font-size: 14px; }
+  @include v.respond(big-32) { font-size: 19px; }
 }
 
-.role { font-size: 18px; margin: 6px 0 2px; }
-.company { margin: 0 0 8px; font-size: 13.5px; color: t.accent-2(); }
-.body { margin: 0; font-size: 13.5px; line-height: 1.65; color: t.ink-dim(); }
+.role {
+  font-size: 18px; margin: 6px 0 2px;
+  @include v.respond(big-24) { font-size: 22px; }
+  @include v.respond(big-32) { font-size: 30px; }
+}
+.company {
+  margin: 0 0 8px; font-size: 13.5px; color: t.accent-2();
+  @include v.respond(big-24) { font-size: 16px; }
+  @include v.respond(big-32) { font-size: 21px; }
+}
+.body {
+  margin: 0; font-size: 13.5px; line-height: 1.65; color: t.ink-dim();
+  overflow-wrap: break-word;
+  @include v.respond(big-24) { font-size: 16px; }
+  @include v.respond(big-32) { font-size: 21px; }
+}
 
 .fade {
   position: absolute;
@@ -90,4 +112,29 @@
 @keyframes bob {
   0%, 100% { transform: rotate(45deg) translateY(0); }
   50% { transform: rotate(45deg) translateY(4px); }
+}
+
+// Light theme: the scrolling timeline sits in an inset well inside the raised card.
+:global([data-gtheme="light"]) {
+  .panel { padding: 2rem; }
+
+  .scroll {
+    border-radius: 1rem;
+    box-shadow: var(--neu-inset);
+  }
+
+  // The fade-out hint follows the well's edges instead of the card's.
+  .fade { left: 2rem; right: 2rem; bottom: 2rem; border-radius: 0 0 1rem 1rem; }
+
+  .dot { background: var(--neu-accent); box-shadow: 0 0 0 4px var(--neu-light); }
+  .timelineRail { background: linear-gradient(180deg, var(--neu-accent), transparent 90%); }
+  .chev { border-color: var(--neu-accent-text); }
+}
+
+// Dark (OLED): a glowing green dot on a fading rail, gold/blue accents come from --th-accent-2 / --th-year.
+:global([data-gtheme="dark"]) {
+  .scroll { scrollbar-color: var(--oled-border-hover) transparent; }
+  .dot { background: var(--oled-green); box-shadow: 0 0 12px rgba(57, 255, 20, 0.6); }
+  .timelineRail { background: linear-gradient(180deg, var(--oled-green), transparent 90%); opacity: 0.35; }
+  .chev { border-color: var(--oled-green); }
 }

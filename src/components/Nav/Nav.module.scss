@@ -109,6 +109,25 @@
   img { display: block; border-radius: 50%; opacity: 0.9; }
 }
 
+// Gradient mode: the brand logo sits in the left slot, same footprint as .logo.
+.brandSlot {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 45%;
+}
+
+// The gradient-mode brand slot doubles as the home link.
+.brandLink {
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+
+  @media (hover: hover) {
+    &:hover { transform: scale(1.06); }
+  }
+}
+
 .burger {
   display: none;
   flex-direction: column;
@@ -132,4 +151,16 @@
                        // mobile (position: fixed) once open, so this holds the burger's side
                        // whether or not the home icon is even rendered (see Nav.tsx)
   }
+}
+
+:global([data-gtheme="light"]) .brandPill {
+  background: var(--neu-base);
+  border-color: transparent;
+  box-shadow: var(--neu-raised-sm);
+}
+
+// Dark (OLED): flat black chip with a hairline border.
+:global([data-gtheme="dark"]) .brandPill {
+  background: var(--oled-black);
+  border-color: var(--oled-border);
 }

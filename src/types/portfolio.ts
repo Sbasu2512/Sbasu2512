@@ -40,6 +40,11 @@ export interface Skill {
   icon: string;
 }
 
+export interface SkillCategory {
+  category: string;
+  items: Skill[];
+}
+
 export interface Personal {
   name: string;
   location: string;
@@ -69,7 +74,7 @@ export interface PortfolioInfo {
   work_experience: WorkExperience[];
   education: Education[];
   projects: Project[];
-  skills: Skill[];
+  skills: SkillCategory[];
   nav: NavLink[];
   loader: { stages: LoaderStage[] };
   locale: Locale;

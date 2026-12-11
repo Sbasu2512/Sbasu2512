@@ -2,9 +2,8 @@ import { useGradientTheme } from "@/hooks/useGradientTheme";
 import styles from "./ThemeToggle.module.scss";
 
 /**
- * Gradient-mode-only. Sits in the nav where the home logo would otherwise be (see Nav.tsx,
- * which never renders both) and switches between the two gradient themes in
- * theme/gradientThemes.ts. The icon shown is the theme currently active.
+ * Gradient-mode-only. Sits in the nav links row, in the spot the brand logo occupies in WebGL mode (see Nav.tsx).
+ * Switches between the two gradient themes in theme/gradientThemes.ts. The icon shown is the theme currently active.
  */
 export default function ThemeToggle() {
   const { themeId, toggle } = useGradientTheme();

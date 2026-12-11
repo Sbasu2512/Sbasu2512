@@ -1,14 +1,25 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 
 /**
- * "webgl"    — hardware-accelerated WebGL is available: pages get the Three.js
- *              photo backgrounds.
- * "gradient" — no usable WebGL (blocked, disabled, or software-rendered because
- *              hardware acceleration is off): pages get the flat gradient themes.
+ * "webgl"    — full desktop viewport (1080p and up, see FULL_DESKTOP_QUERY) AND
+ *              hardware-accelerated WebGL: pages get the Three.js photo backgrounds.
+ * "gradient" — everything else (laptops, tablets, phones, small windows, or no usable
+ *              WebGL): pages get the flat light/dark gradient themes.
  */
 export type RenderMode = "webgl" | "gradient";
 
 const STORAGE_KEY = "portfolio.render-mode";
+
+/** 1080p (1920 CSS px wide) and up — 1440p, 4K and beyond. Reactive: resizing the window switches mode. */
+export const FULL_DESKTOP_QUERY = "(min-width: 1920px)";
+
+function subscribeViewport(onChange: () => void) {
+  const mq = window.matchMedia(FULL_DESKTOP_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+const isFullDesktop = () => window.matchMedia(FULL_DESKTOP_QUERY).matches;
+const serverSnapshot = () => false;
 
 // Software rasterisers — WebGL "works" on these but at a crawl, which is exactly
 // the "hardware acceleration is off" situation the gradient themes exist for.
@@ -38,10 +49,11 @@ export function detectWebGL(): boolean {
 }
 
 /**
- * `?render=gradient` or `?render=webgl` forces a mode (remembered for the tab so it
- * survives client-side navigation); `?render=auto` clears the override.
+ * `?render=gradient` forces the gradient themes (remembered for the tab so it survives client-side
+ * navigation); `?render=auto` clears the override. `?render=webgl` skips the GPU check but still
+ * needs a full-desktop viewport — small screens never get WebGL.
  */
-function initialMode(): RenderMode {
+function initialPreference(): "auto" | RenderMode {
   try {
     const param = new URLSearchParams(window.location.search).get("render");
     if (param === "auto") sessionStorage.removeItem(STORAGE_KEY);
@@ -51,7 +63,7 @@ function initialMode(): RenderMode {
   } catch {
     // storage / URL access can be blocked — fall through to detection
   }
-  return detectWebGL() ? "webgl" : "gradient";
+  return "auto";
 }
 
 interface RenderModeValue {
@@ -63,11 +75,17 @@ interface RenderModeValue {
 const RenderModeContext = createContext<RenderModeValue | null>(null);
 
 export function RenderModeProvider({ children }: { children: ReactNode }) {
-  const [mode, setMode] = useState<RenderMode>(initialMode);
+  const [preference] = useState(initialPreference);
+  // Set when a scene reports WebGL died at runtime; sticks for the rest of the session.
+  const [failed, setFailed] = useState(false);
+  const fullDesktop = useSyncExternalStore(subscribeViewport, isFullDesktop, serverSnapshot);
+
+  const webglOk = preference === "webgl" || (preference === "auto" && detectWebGL());
+  const mode: RenderMode = fullDesktop && webglOk && !failed ? "webgl" : "gradient";
 
   const fallBackToGradient = useCallback((reason?: string) => {
     console.warn("Switching to gradient themes.", reason ?? "");
-    setMode("gradient");
+    setFailed(true);
   }, []);
 
   const value = useMemo(() => ({ mode, fallBackToGradient }), [mode, fallBackToGradient]);

@@ -15,6 +15,7 @@
   background: var(--th-card-bg, #{$photo-bg});
   backdrop-filter: var(--th-card-blur, blur(14px) saturate(1.15));
   -webkit-backdrop-filter: var(--th-card-blur, blur(14px) saturate(1.15));
+  box-shadow: var(--th-card-shadow, none);
 }
 
 @function ink() { @return var(--th-ink, #{v.$color-ink}); }

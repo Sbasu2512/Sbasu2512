@@ -8,12 +8,15 @@
   flex-direction: column;
   // nav + content top/bottom padding + footer pill
   min-height: calc(100dvh - #{v.$nav-height} - 110px);
+  padding-bottom: 8px;
 }
 
 .heading {
   font-size: t.heading-size();
   text-align: var(--th-heading-align, center);
-  margin-bottom: 28px;
+  margin-bottom: 16px;
+
+  @include v.respond(tablet) { margin-bottom: 28px; }
   color: t.ink();
   // A light halo (not a dark drop-shadow) — this heading's text is dark on the webgl page
   // (the gate photo's sky is bright, see PageShell.module.scss) and white on the gradient
@@ -26,21 +29,59 @@
   width: 100%;
   max-width: var(--th-card-maxw, 980px);
   margin: auto auto 0; // auto top margin = pushed to the bottom of the stage
-  padding: 22px clamp(16px, 3vw, 30px);
+  padding: 16px clamp(12px, 3vw, 30px);
   @include t.themed-glass(rgba(8, 10, 16, 0.45));
+
+  @include v.respond(tablet) { padding-top: 22px; padding-bottom: 22px; }
+
+  // Large monitors: let the card grow with the screen (the gradient theme pins its own
+  // width through --th-card-maxw, which still wins when it is set).
+  @include v.respond(big-24) { max-width: var(--th-card-maxw, 1240px); }
+  @include v.respond(big-32) { max-width: var(--th-card-maxw, 1640px); padding: 32px 44px; }
+}
+
+.group {
+  & + & {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--th-rule, rgba(255, 255, 255, 0.14));
+
+    @include v.respond(tablet) { margin-top: 22px; padding-top: 18px; }
+    @include v.respond(big-32) { margin-top: 30px; padding-top: 26px; }
+  }
+}
+
+.groupTitle {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: clamp(12px, 1.1vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--th-group-ink, #ffffff);
+  opacity: var(--th-group-opacity, 0.8);
+
+  @include v.respond(tablet) { margin-bottom: 12px; }
+  @include v.respond(big-32) { font-size: 22px; margin-bottom: 18px; }
 }
 
 .pills {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
+  gap: 8px;
+
+  @include v.respond(tablet) { gap: 12px; }
+  @include v.respond(big-32) { gap: 18px; }
 }
 
 .pill {
-  padding: var(--th-pill-pad, 10px 18px);
+  // Never break a skill name across two lines, and never overflow a very narrow screen.
+  white-space: nowrap;
+  max-width: 100%;
+  padding: var(--th-pill-pad, 7px 13px);
   border-radius: 999px;
-  font-size: var(--th-pill-font, clamp(15px, 1.3vw, 18px));
+  font-size: var(--th-pill-font, clamp(13px, 3.6vw, 18px));
   font-weight: var(--th-pill-weight, 600);
   color: #ffffff;
   // Yellow/lime gradients are light enough that plain white gets thin; a soft shadow helps.
@@ -50,10 +91,25 @@
   transition: filter 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
   cursor: default;
 
-  &:hover {
-    filter: brightness(1.22) saturate(1.15);
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55), 0 10px 30px var(--pill-a);
-    transform: translateY(-2px);
+  // Tablet and up: the original, roomier pill.
+  @include v.respond(tablet) {
+    padding: var(--th-pill-pad, 10px 18px);
+    font-size: var(--th-pill-font, clamp(15px, 1.3vw, 18px));
+  }
+
+  // Big monitors: scale the pill with the card so it doesn't look tiny.
+  @include v.respond(big-32) {
+    padding: var(--th-pill-pad, 14px 28px);
+    font-size: var(--th-pill-font, 26px);
+  }
+
+  // Hover effects only where there is a real hover (not sticky on touch screens).
+  @media (hover: hover) {
+    &:hover {
+      filter: brightness(1.22) saturate(1.15);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55), 0 10px 30px var(--pill-a);
+      transform: translateY(-2px);
+    }
   }
 }
 
@@ -70,4 +126,51 @@
   }
 
   .panel { margin-top: calc(var(--th-heading-size) * 1.1 + 24px); }
+}
+
+// Light theme: soft raised chips (pastel blue / pink alternate), no gradient fill or hover lift.
+:global([data-gtheme="light"]) {
+  .groupTitle { opacity: 1; }
+
+  .pill {
+    color: var(--neu-heading);
+    text-shadow: none;
+    background: var(--neu-blue);
+    box-shadow: var(--neu-raised-sm);
+    transition: box-shadow 150ms ease;
+
+    &:nth-child(even) { background: var(--neu-pink); }
+
+    @media (hover: hover) {
+      &:hover { filter: none; transform: none; box-shadow: var(--neu-raised-sm); }
+    }
+  }
+}
+
+// Dark (OLED): each skill group owns one accent (title colour + glow, pill border on hover);
+// the pills themselves are flat surface chips with white text — no gradient fill.
+:global([data-gtheme="dark"]) {
+  .group { --accent: var(--oled-green); }
+  .group:nth-child(4n + 2) { --accent: var(--oled-blue); }
+  .group:nth-child(4n + 3) { --accent: var(--oled-gold); }
+  .group:nth-child(4n) { --accent: var(--oled-purple); }
+
+  .group .groupTitle {
+    opacity: 1;
+    color: var(--accent);
+    text-shadow: 0 0 20px color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+
+  .pill {
+    color: var(--oled-heading);
+    text-shadow: none;
+    background: var(--oled-surface);
+    border: 1px solid var(--oled-border-hover);
+    box-shadow: none;
+    transition: border-color 150ms ease;
+
+    @media (hover: hover) {
+      &:hover { filter: none; transform: none; box-shadow: none; border-color: var(--accent); }
+    }
+  }
 }

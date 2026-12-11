@@ -1,216 +1,140 @@
-# Sayantan Basu — Portfolio
+# Hey, I'm Sayantan Basu 👋
 
-React + TypeScript + SCSS single-page portfolio. Vite build, one data file, one
-route per nav link, animated with Three.js photo shaders (or CSS gradients when WebGL is unavailable).
+**Senior Software Engineer · Full-Stack Developer · Chennai, India**
 
-## Run it
+I build elegant, performant and scalable web applications, with a focus on thoughtful user experiences, reusable components and maintainable software. My experience spans frontend and full-stack development, from responsive interfaces to backend services and APIs.
 
-```bash
-npm install
-npm run dev       # http://localhost:5173
-npm run build     # production build -> dist/
-npm run preview   # serve the production build
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sayantan-basu-73ab4a92/)
+[![GitHub](https://img.shields.io/badge/GitHub-Sbasu2512-181717?style=flat&logo=github&logoColor=white)](https://github.com/Sbasu2512)
+[![Email](<https://img.shields.io/badge/Email-Say%20hello-EA4335?style=flat&logo=gmail&logoColor=white>)](mailto:sayantanworks@gmail.com)
+
+---
+
+## About me
+
+I'm a Senior Software Engineer based in Chennai, originally from Kolkata, with over three years of hands-on experience collaborating with teams at Logitech, NexSemi Systems, Atonarp, Charger Logistics and ShipHaul Logistics.
+
+I enjoy building responsive UI components with React, Next.js and Angular, as well as backend functionality with Node.js and Python. I value modular, reusable code, performance, accessibility, testing and a solid UI/UX foundation.
+
+- Building production web applications and reusable UI components.
+- Working across frontend development, backend logic and REST APIs.
+- Interested in performance, application reliability and maintainable architecture.
+- Experienced with Agile/Scrum collaboration, testing and the software development lifecycle.
+- Outside work: football, Manchester United, KKR, exploring new places and reading.
+
+## Tech stack
+
+**Frontend**
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
+![Sass](https://img.shields.io/badge/Sass-CC6699?style=flat&logo=sass&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=111)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=next.js&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular-DD0031?style=flat&logo=angular&logoColor=white)
+![Redux](https://img.shields.io/badge/Redux-764ABC?style=flat&logo=redux&logoColor=white)
+![RxJS](https://img.shields.io/badge/RxJS-B7178C?style=flat&logo=reactivex&logoColor=white)
+![jQuery](https://img.shields.io/badge/jQuery-0769AD?style=flat&logo=jquery&logoColor=white)
+![Axios](https://img.shields.io/badge/Axios-5A29E4?style=flat&logo=axios&logoColor=white)
+
+**Backend**
+
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat&logo=express&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white)
+![gRPC](https://img.shields.io/badge/gRPC-244C5A?style=flat&logo=google&logoColor=white)
+![EJS](https://img.shields.io/badge/EJS-B4CA65?style=flat&logo=ejs&logoColor=222)
+
+**Databases, testing & tools**
+
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat&logo=firebase&logoColor=111)
+![Cypress](https://img.shields.io/badge/Cypress-17202C?style=flat&logo=cypress&logoColor=white)
+![RSpec](https://img.shields.io/badge/RSpec-B31B1B?style=flat&logo=ruby&logoColor=white)
+![Storybook](https://img.shields.io/badge/Storybook-FF4785?style=flat&logo=storybook&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
+![JIRA](https://img.shields.io/badge/JIRA-0052CC?style=flat&logo=jira&logoColor=white)
+
+## Selected projects
+
+### Stock Return Prediction Model
+
+An XGBoost binary classifier built to predict short-horizon positive-return breakouts of at least 3% within five trading days across the Indian equity market.
+
+- **Technologies:** PyTorch, Hugging Face Transformers, ONNX Runtime, Optimum
+- **Model:** [Hugging Face](https://huggingface.co/sbasu2512/return-prediction)
+- **Demo:** [Stock Scraper](https://huggingface.co/spaces/sbasu2512/stock-scraper)
+
+### Financial Sentiment Analysis Model
+
+A domain-specific sentiment classifier fine-tuned from FinBERT for financial news and market headlines. It classifies text as positive, neutral or negative to support algorithmic trading signals and risk monitoring.
+
+- **Technologies:** PyTorch, Hugging Face Transformers, ONNX Runtime, Optimum
+- **Model:** [Hugging Face](https://huggingface.co/sbasu2512/financial_sentiment_model)
+
+### Goal Predictor
+
+A football goal-prediction application using a fine-tuned model to predict the goals a player might score.
+
+- **Technologies:** FastAPI, Python, React
+- **Repository:** [goals_predictor](https://github.com/Sbasu2512/goals_predictor)
+- **Live app:** [Goal Prediction App](https://goal-prediction-app.onrender.com)
+
+### More projects
+
+| Project                       | Description                                                                                                   | Links                                                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **Lotide**              | JavaScript utility-library clone created to practise implementing common utility functions.                   | [GitHub](https://github.com/Sbasu2512/lotide) · [npm](https://www.npmjs.com/package/@sayantan2512/lotide) |
+| **TinyApp**             | Full-stack URL-shortening web application built with Express and Node.js.                                     | [GitHub](https://github.com/Sbasu2512/tinyapp) · [Live app](https://tiny-app-s92i.onrender.com/login)     |
+| **Tweeter**             | Single-page Twitter-style application built with HTML, CSS, JavaScript, jQuery and AJAX.                      | [GitHub](https://github.com/Sbasu2512/tweeter) · [Live app](https://tweeter-bgdk.onrender.com)            |
+| **Interview Scheduler** | React application for booking and cancelling interviews, using a WebSocket server for a real-time experience. | [GitHub](https://github.com/Sbasu2512/Interview-Scheduler)                                                |
+| **Jungle**              | Mini e-commerce website built with Ruby on Rails.                                                             | [GitHub](https://github.com/Sbasu2512/jungle-rails)                                                       |
+
+## Experience
+
+| Role                     | Company                | Period               |
+| ------------------------ | ---------------------- | -------------------- |
+| Senior Software Engineer | Logitech               | Jan 2026 – Present  |
+| Senior Software Engineer | NexSemi System Pvt Ltd | Nov 2024 – Dec 2025 |
+| Senior Software Engineer | NexSemi System Pvt Ltd | Jan 2024 – Oct 2024 |
+| Front End Developer      | Charger Logistics      | Dec 2022 – Aug 2023 |
+| Web Developer            | ShipHaul Logistics     | Sep 2021 – Feb 2022 |
+
+## Education
+
+- **Full-stack Web Development** — Lighthouse Labs, 2021
+- **Post Graduate Diploma, Engineering Business & Safety Management** — Confederation College, 2016
+- **Bachelor's Degree, Mechanical Engineering** — SRM University, 2014
+
+---
+
+## A repository from my work
+
+```text
+        ░░░░░░░░░░░░░░░░░░░░░░░░░
+      ░░  ┌─────────────────────┐  ░░
+    ░░    │  ▄▄▄  REPOSITORY    │    ░░
+    ░░    │  █ █  ▀▀▀▀▀▀▀▀▀▀▀▀  │    ░░
+    ░░    │  ███  ▄▄▄  ▄▄▄      │    ░░
+    ░░    │  ▀▀▀  █ █  █ █      │    ░░
+    ░░    │       ▀▀▀  ▀▀▀      │    ░░
+      ░░  └─────────────────────┘  ░░
+        ░░░░░░░░░░░░░░░░░░░░░░░░░
 ```
 
-## Everything comes from one file
+➡️ **[Visit the original repository](https://sayantan-basu.vercel.app/)**
 
-`src/data/info.json` is the single source of truth — personal info, work
-experience, education, projects, skills, the nav links, the loader copy, and
-the locale strings. Add or remove an entry in `nav` and:
+---
 
-- a new route appears (`src/App.tsx` maps each `nav[i].id` to a page
-  component via the `PAGES` lookup — add your new page there too)
-- the nav bar re-spaces itself automatically (`Nav.module.scss` uses
-  `justify-content: space-evenly` across whatever `info.nav` renders, so
-  there's no hardcoded width/count anywhere)
+## Let's connect
 
-Add a work experience, a project, a skill, an education entry the same way —
-every page maps `info.json` arrays directly, nothing is hand-duplicated.
+- **LinkedIn:** [Sayantan Basu](https://www.linkedin.com/in/sayantan-basu-73ab4a92/)
+- **GitHub:** [@Sbasu2512](https://github.com/Sbasu2512)
+- **Email:** [sayantanworks@gmail.com](mailto:sayantanworks@gmail.com)
 
-## The two "layers" on top of the raw data
-
-`src/context/DataContext.tsx` derives two things from `info.json` at render
-time, without mutating the file itself:
-
-1. **Phone number by region** — a network-free heuristic
-   (`src/hooks/useRegion.ts`) reads the browser's timezone/locale. If it looks
-   like the US or Canada, the resume shows `locale.na_phone`; otherwise
-   `locale.default_phone`. No geo-IP call, no consent prompt, fails safe to
-   the default number. Swap in a real geo-IP service there if you'd rather.
-2. **India → "Remote"** — any `work_experience` entry whose `location`
-   mentions India/Chennai/Bangalore/Kolkata is relabelled using
-   `locale.india_remote_note` ("Remote") everywhere work experience is
-   rendered (the Work Experience page and the Resume page both read from
-   `useData().workExperience`, never the raw array).
-
-## Sound
-
-`src/audio/soundscapes.ts` synthesizes every ambient track at runtime with
-the Web Audio API — a low drone for the loader, a sub-bass rumble for the
-black hole, filtered noise + chirps for the forest, traffic beds for the two
-road scenes, water + a ship horn for the harbor, and filtered noise for rain.
-Nothing is fetched, nothing needs a license. The volume slider (bottom-right
-on every page) is the only audio control shown — per the brief, there's no
-scrubber/pause UI for the *animations* themselves, they just run. Browsers
-block audio before a user gesture, so sound starts on the first click of that
-control, not automatically.
-
-Swap any generator for `new Audio("/your-track.mp3")` if you'd rather ship
-real recordings — `AudioContext.tsx`'s `setScene()` API doesn't care which.
-
-## Two render modes: WebGL photos, or gradients
-
-`src/hooks/useRenderMode.tsx` decides once at load:
-
-| Mode | When | Background |
-|---|---|---|
-| `webgl` | hardware-accelerated WebGL is available | Three.js shaders drawing the real photos (below) |
-| `gradient` | WebGL is blocked, disabled, or software-only (hardware acceleration off) | flat CSS gradients from the Figma frames |
-
-If WebGL dies *after* load (context lost, texture fails, shader throws) the whole
-site drops to `gradient` instead of showing a blank page. For testing:
-`?render=gradient`, `?render=webgl`, or `?render=auto` to clear the override
-(remembered for the browser tab).
-
-### Gradient themes: dark and light
-
-Gradient mode has two themes, the same on every page, defined in `src/theme/gradientThemes.ts`:
-
-| Theme | Background | Text |
-|---|---|---|
-| `dark` (default) | `#152331` → `#000000` | white |
-| `light` | `#fc5c7d` → `#6a82fb` | dark |
-
-The toggle button (`components/ThemeToggle`) replaces the home logo in the nav — gradient mode has
-no logo at all — and the choice persists in `localStorage` (`hooks/useGradientTheme.tsx`). WebGL mode
-ignores all of this: it keeps the home logo (hidden only on the landing page) and has no toggle.
-
-Colour and layout are split. `gradientThemes.ts` holds colour (gradient, ink, glass tint) and
-`theme/pageThemes.ts` holds per-page layout (card width, heading alignment, pill sizing); `PageShell`
-merges the two as `--th-*` CSS custom properties, and page styles read them through
-`src/styles/_theme.scss`, falling back to the photo-page look when a variable isn't set. (Prefixed
-`--th-` because `resume.scss` already defines a global `--ink`.) `Nav` and `Footer` read
-`--th-nav-ink` / `--th-topbar-ink` / `--th-footer-ink` directly, so they follow the theme with no
-overrides. To add a theme, add an entry to `GRADIENT_THEMES` and widen `GradientThemeId`.
-
-**Skills, WebGL mode** swaps to dark text because the gate photo's sky is bright — see the last rule
-in `PageShell.module.scss`. The footer stays light (it sits over the dark road), the mobile menu's
-links stay white (they sit on the menu's own dark panel), and the top edge scrim is removed on that
-page (it would grey the sky behind dark text).
-
-**Skills pills** always have white text. `utils/pillColor.ts` picks each pill's gradient by target
-*luminance* rather than HSL lightness, so white text keeps ≥ 4.5:1 on every hue (yellow and green are
-far brighter than blue at equal HSL lightness). Tune `LUMA_LIGHT_END` / `LUMA_DARK_END` to make them
-lighter or darker.
-
-## Scenes (WebGL mode)
-
-Every page except the landing page is one photograph drawn by `PhotoScene.tsx`
-(orthographic quad + `ShaderMaterial`, "object-fit: cover" maths) with a few restrained
-effects from `photoShaders.ts`. Textures are sampled raw so the pixels match the photo.
-
-| Route | Photo (`public/scenes/`) | Effects |
-|---|---|---|
-| `/` | — | Swirling accretion disc, `BlackHoleScene.tsx` |
-| `/about` | `about-forest.jpg` (mirrored, as in Figma) | light rays fanning from the clearing, drifting mist, dappled leaves, dust; **tied to the soundscape** — wind gusts swell the rays and sway the foliage, bird calls flash the clearing |
-| `/work-experience` | `work-city-night.jpg` | twinkling lamps; trams, cabs and headlights streaking along the roads in both directions |
-| `/education` | `education-river.jpg` | water ripples; the sun and its glitter/haze drift between deep amber and gold — always sunset, never daylight (photographer's credit left untouched) |
-| `/projects` | `projects-taxi.jpg` | falling rain in three depths, splashes and ripples on the wet road |
-| `/skills` | `skills-gate.jpg` (Biswa Bangla Gate) | pixelated to a coarse block grid + colour quantization (retro 8-bit look); breathing sunset, drifting haze, lights running along the flyover, roundabout and carriageways, all sampled at block resolution |
-| loader | — | Star field (canvas), `StarfieldScene.tsx` |
-
-Photo credits and licence notes are in `LICENSES.md`. Swap a photo by replacing the
-file (same name) or changing `src` in the matching `*Scene.tsx`; pointer parallax is
-off under `prefers-reduced-motion`, which also freezes the effects.
-
-**Sound-reactive light.** `AudioContext.getLevels()` reads an analyser that listens ahead of the
-volume control and returns `{ low, high }` (0..1; wind/rumble and bright sounds like bird calls).
-`PhotoScene` feeds them to the shader as `uLow` / `uHigh`; only the About scene uses them today.
-The calibration constants at the top of `AudioContext.tsx` were measured on the forest soundscape.
-
-**Sound is WebGL-only.** `PageShell` renders `<SoundToggle />` (and plays anything at all) only
-when `mode === "webgl"`; the gradient themes are silent, and switching to gradients mid-session
-(a WebGL failure) stops whatever was playing. There's no music setting to turn back on in
-gradient mode — the toggle simply isn't there.
-
-**Animation timing runs on wall-clock time** (`performance.now()`), not an accumulated per-frame
-delta — a capped delta-per-frame makes simulated time crawl behind real time on a slow GPU, since
-each frame can only advance the cap even when far more real time has passed. `PhotoScene.tsx`.
-
-**Shader safety net.** If an effect shader fails to compile on some GPU, `PhotoScene` logs the error and
-shows the plain photograph instead (and only falls back to gradients if that fails too).
-
-## Resume route
-
-`/resume` is adapted from the `page.tsx` you provided, wired to the same
-`DataContext` (so it picks up the region-aware phone number and the
-Remote-relabelled work experience automatically) and styled with your
-`resume.css`, ported to `resume.scss`. It referenced six icon SVGs at
-`/assets/logo/*.svg` that weren't in the upload — I supplied plain line-icon
-placeholders in `public/assets/logo/`; swap those for your real ones anytime,
-same file names. The PDF export button dynamically imports `html2pdf.js`
-(listed as an optional dependency) and falls back to `window.print()` if
-that's unavailable.
-
-## Responsive breakpoints
-
-Defined once in `src/styles/variables.scss`, used everywhere via
-`@include respond(name)`:
-
-```
-mobile   0px      tablet   600px     laptop   1024px  (11–15" laptops)
-desktop  1440px   big-24   1920px    big-32   2560px
-```
-
-## Fixed: blank screen after the loader
-
-If you saw the loading screens play through and then land on a completely
-empty `<div id="root"></div>`, that was a real bug — the landing page's
-Three.js black hole had no guard around WebGL context creation. In some
-environments (blocked/disabled GPU access, sandboxed preview iframes,
-`--disable-gpu`-style restrictions, certain "insecure connection" preview
-tools) `new THREE.WebGLRenderer()` throws, and with no error boundary
-anywhere in the tree, React's default behavior is to unmount everything —
-hence the totally empty root.
-
-Two things are fixed now:
-1. `BlackHoleScene.tsx` wraps WebGL setup in `try/catch` and falls back to a
-   CSS-only radial-gradient stand-in if WebGL is unavailable for any reason,
-   so the landing page (nav, hero, social icons, footer) still renders.
-2. A top-level `ErrorBoundary` wraps the whole app (loader included) as a
-   safety net for anything else that might throw in the future — it shows a
-   small recoverable message instead of a blank page.
-
-I also found and fixed a related issue while debugging this: the Google
-Fonts import was a CSS `@import` inside the bundled stylesheet, which is
-render-blocking — if that request is slow or unreachable, the whole page's
-first paint can stall behind it. Moved it to `<link rel="preconnect">` +
-`<link rel="stylesheet">` in `index.html` instead, which loads in parallel
-and doesn't block rendering. Verified by disabling WebGL entirely and by
-running the build in a network-sandboxed environment (fonts.googleapis.com
-blocked) — the page still renders correctly in both cases.
-
-## Known gaps / assumptions, worth a look before you ship
-
-- **Figma-verified**: nav order, the forest-inside-the-black-hole treatment on
-  the landing page, the resume icon (4th hero social icon, not a nav link),
-  the "Handjet" display font, the violet timeline accent, and the project
-  card buttons were all corrected against the real Figma file
-  (`OKoCQTUmOAnR9SAiha5ECt`, node `4116-777`) once it was connected. The
-  `Themes` nav slot is now an inert badge showing `logo.ico`, exactly where
-  the Figma "Themes" dropdown sits, per the brief.
-- **Region detection** for the phone number swap is a client-side timezone/locale
-  heuristic, not a geo-IP call — no network request, but not bulletproof against
-  VPNs.
-- **Background music is synthesized** (Web Audio oscillators/noise), not licensed
-  mp3s — so there's nothing to clear rights on, but if you'd rather have real
-  recordings, swap them in at `src/audio/soundscapes.ts`.
-- **Bundle is ~680KB** before gzip (mostly Three.js + React). Fine for a
-  portfolio; flagged in the README if you want to lazy-load the black hole
-  scene later.
-- The six icon SVGs your `resume.css` expected at `/assets/logo/*.svg` weren't
-  in your upload, so I added plain placeholder line icons at that path — swap
-  them for your real ones anytime.
-- Everything was verified with a headless-Chromium screenshot pass against a
-  production build (every route, plus mobile at 390px with the hamburger menu
-  open) rather than guessed from code alone.
+Thanks for stopping by!
