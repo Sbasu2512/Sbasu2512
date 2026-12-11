@@ -1,34 +1,216 @@
-<h1 align="center">Hi 👋, I'm Sayantan Basu</h1>
-<h3 align="center">A passionate result-oriented Full-Stack Web Developer with nearly three years of expertise in system analysis, conceptual design, architecture design, software development, verification/validation testing, quality control, installation, and implementation. I am currently based out of Canada/India. Dedicated individual with experience in web application design, development, testing, and maintenance who have a promising skill set and an ability to assimilate new technologies very quickly and apply that knowledge to the fast-growing and ever-changing markets of Information Technology. Experienced with a variety of platforms, languages, and development environments. In an agile context, I’ve worked with a variety of development, version control, and CI/CD systems. Team player with the capacity to manage tasks independently.</h3>
+# Sayantan Basu — Portfolio
 
-<p align="left"> <img src="https://komarev.com/ghpvc/?username=sbasu2512&label=Profile%20views&color=0e75b6&style=flat" alt="sbasu2512" /> </p>
+React + TypeScript + SCSS single-page portfolio. Vite build, one data file, one
+route per nav link, animated with Three.js photo shaders (or CSS gradients when WebGL is unavailable).
 
-<p align="left"> <a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-profile-trophy.vercel.app/?username=sbasu2512" alt="sbasu2512" /></a> </p>
+## Run it
 
-<p align="left"> <a href="https://twitter.com/sayantanbasu251" target="blank"><img src="https://img.shields.io/twitter/follow/sayantanbasu251?logo=twitter&style=for-the-badge" alt="sayantanbasu251" /></a> </p>
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # production build -> dist/
+npm run preview   # serve the production build
+```
 
-- 🔭 I’m currently working on learning ML
+## Everything comes from one file
 
-- 🌱 I’m currently learning **ASP.NET, .NET Core**
+`src/data/info.json` is the single source of truth — personal info, work
+experience, education, projects, skills, the nav links, the loader copy, and
+the locale strings. Add or remove an entry in `nav` and:
 
-- 👯 I’m looking to collaborate on **Any open-source project where my skills will be useful.**
+- a new route appears (`src/App.tsx` maps each `nav[i].id` to a page
+  component via the `PAGES` lookup — add your new page there too)
+- the nav bar re-spaces itself automatically (`Nav.module.scss` uses
+  `justify-content: space-evenly` across whatever `info.nav` renders, so
+  there's no hardcoded width/count anywhere)
 
-- 💬 Ask me about **react, angular, express js, node, firebase, PostgreSQL etc.**
+Add a work experience, a project, a skill, an education entry the same way —
+every page maps `info.json` arrays directly, nothing is hand-duplicated.
 
-- 📫 How to reach me **sayantanworks@gmail.com**
+## The two "layers" on top of the raw data
 
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://twitter.com/sayantanbasu251" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/twitter.svg" alt="sayantanbasu251" height="30" width="40" /></a>
-<a href="https://fb.com/https://www.facebook.com/mapbyabong/" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/facebook.svg" alt="https://www.facebook.com/mapbyabong/" height="30" width="40" /></a>
-<a href="https://instagram.com/mapbyabong" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="mapbyabong" height="30" width="40" /></a>
-<a href="https://discord.gg/lucifer_25.12" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/discord.svg" alt="lucifer_25.12" height="30" width="40" /></a>
-</p>
+`src/context/DataContext.tsx` derives two things from `info.json` at render
+time, without mutating the file itself:
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://www.11ty.dev/" target="_blank" rel="noreferrer"> <img src="https://gist.githubusercontent.com/vivek32ta/c7f7bf583c1fb1c58d89301ea40f37fd/raw/f4c85cce5790758286b8f155ef9a177710b995df/11ty.svg" alt="11ty" width="40" height="40"/> </a> <a href="https://angular.io" target="_blank" rel="noreferrer"> <img src="https://angular.io/assets/images/logos/angular/angular.svg" alt="angular" width="40" height="40"/> </a> <a href="https://angular.io" target="_blank" rel="noreferrer"><img src="./public/icons/angularjs.png" alt="angularjs" width="40" height="40"/> </a> <a href="https://babeljs.io/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/babeljs/babeljs-icon.svg" alt="babel" width="40" height="40"/> </a> <a href="https://getbootstrap.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain-wordmark.svg" alt="bootstrap" width="40" height="40"/> </a> <a href="https://www.w3schools.com/css/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/> </a> <a href="https://www.cypress.io" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/simple-icons/simple-icons/6e46ec1fc23b60c8fd0d2f2ff46db82e16dbd75f/icons/cypress.svg" alt="cypress" width="40" height="40"/> </a> <a href="https://expressjs.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original-wordmark.svg" alt="express" width="40" height="40"/> </a> <a href="https://www.figma.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="figma" width="40" height="40"/> </a> <a href="https://firebase.google.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/firebase/firebase-icon.svg" alt="firebase" width="40" height="40"/> </a> <a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> </a> <a href="https://jestjs.io" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/jestjsio/jestjsio-icon.svg" alt="jest" width="40" height="40"/> </a> <a href="https://www.linux.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="linux" width="40" height="40"/> </a> <a href="https://mochajs.org" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/mochajs/mochajs-icon.svg" alt="mocha" width="40" height="40"/> </a> <a href="https://www.mongodb.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg" alt="mongodb" width="40" height="40"/> </a> <a href="https://www.microsoft.com/en-us/sql-server" target="_blank" rel="noreferrer"> <img src="https://www.svgrepo.com/show/303229/microsoft-sql-server-logo.svg" alt="mssql" width="40" height="40"/> </a> <a href="https://www.mysql.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="mysql" width="40" height="40"/> </a> <a href="https://nextjs.org/" target="_blank" rel="noreferrer"> <img src="https://cdn.worldvectorlogo.com/logos/nextjs-2.svg" alt="nextjs" width="40" height="40"/> </a> <a href="https://nodejs.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original-wordmark.svg" alt="nodejs" width="40" height="40"/> </a> <a href="https://www.postgresql.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original-wordmark.svg" alt="postgresql" width="40" height="40"/> </a> <a href="https://postman.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" alt="postman" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> <a href="https://reactjs.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" alt="react" width="40" height="40"/> </a> <a href="https://redux.js.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redux/redux-original.svg" alt="redux" width="40" height="40"/> </a> <a href="https://sass-lang.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/sass/sass-original.svg" alt="sass" width="40" height="40"/> </a> <a href="https://tailwindcss.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" alt="tailwind" width="40" height="40"/> </a> <a href="https://www.typescriptlang.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="typescript" width="40" height="40"/> </a> </p>
+1. **Phone number by region** — a network-free heuristic
+   (`src/hooks/useRegion.ts`) reads the browser's timezone/locale. If it looks
+   like the US or Canada, the resume shows `locale.na_phone`; otherwise
+   `locale.default_phone`. No geo-IP call, no consent prompt, fails safe to
+   the default number. Swap in a real geo-IP service there if you'd rather.
+2. **India → "Remote"** — any `work_experience` entry whose `location`
+   mentions India/Chennai/Bangalore/Kolkata is relabelled using
+   `locale.india_remote_note` ("Remote") everywhere work experience is
+   rendered (the Work Experience page and the Resume page both read from
+   `useData().workExperience`, never the raw array).
 
-<h3 align="left">Support:</h3>
-<p><a href="https://www.buymeacoffee.com/sbasu"> <img align="left" src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" height="50" width="210" alt="https://buymeacoffee.com/sbasu" /></a></p><br><br>
+## Sound
 
-<p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=sbasu2512&" alt="sbasu2512" /></p>
+`src/audio/soundscapes.ts` synthesizes every ambient track at runtime with
+the Web Audio API — a low drone for the loader, a sub-bass rumble for the
+black hole, filtered noise + chirps for the forest, traffic beds for the two
+road scenes, water + a ship horn for the harbor, and filtered noise for rain.
+Nothing is fetched, nothing needs a license. The volume slider (bottom-right
+on every page) is the only audio control shown — per the brief, there's no
+scrubber/pause UI for the *animations* themselves, they just run. Browsers
+block audio before a user gesture, so sound starts on the first click of that
+control, not automatically.
+
+Swap any generator for `new Audio("/your-track.mp3")` if you'd rather ship
+real recordings — `AudioContext.tsx`'s `setScene()` API doesn't care which.
+
+## Two render modes: WebGL photos, or gradients
+
+`src/hooks/useRenderMode.tsx` decides once at load:
+
+| Mode | When | Background |
+|---|---|---|
+| `webgl` | hardware-accelerated WebGL is available | Three.js shaders drawing the real photos (below) |
+| `gradient` | WebGL is blocked, disabled, or software-only (hardware acceleration off) | flat CSS gradients from the Figma frames |
+
+If WebGL dies *after* load (context lost, texture fails, shader throws) the whole
+site drops to `gradient` instead of showing a blank page. For testing:
+`?render=gradient`, `?render=webgl`, or `?render=auto` to clear the override
+(remembered for the browser tab).
+
+### Gradient themes: dark and light
+
+Gradient mode has two themes, the same on every page, defined in `src/theme/gradientThemes.ts`:
+
+| Theme | Background | Text |
+|---|---|---|
+| `dark` (default) | `#152331` → `#000000` | white |
+| `light` | `#fc5c7d` → `#6a82fb` | dark |
+
+The toggle button (`components/ThemeToggle`) replaces the home logo in the nav — gradient mode has
+no logo at all — and the choice persists in `localStorage` (`hooks/useGradientTheme.tsx`). WebGL mode
+ignores all of this: it keeps the home logo (hidden only on the landing page) and has no toggle.
+
+Colour and layout are split. `gradientThemes.ts` holds colour (gradient, ink, glass tint) and
+`theme/pageThemes.ts` holds per-page layout (card width, heading alignment, pill sizing); `PageShell`
+merges the two as `--th-*` CSS custom properties, and page styles read them through
+`src/styles/_theme.scss`, falling back to the photo-page look when a variable isn't set. (Prefixed
+`--th-` because `resume.scss` already defines a global `--ink`.) `Nav` and `Footer` read
+`--th-nav-ink` / `--th-topbar-ink` / `--th-footer-ink` directly, so they follow the theme with no
+overrides. To add a theme, add an entry to `GRADIENT_THEMES` and widen `GradientThemeId`.
+
+**Skills, WebGL mode** swaps to dark text because the gate photo's sky is bright — see the last rule
+in `PageShell.module.scss`. The footer stays light (it sits over the dark road), the mobile menu's
+links stay white (they sit on the menu's own dark panel), and the top edge scrim is removed on that
+page (it would grey the sky behind dark text).
+
+**Skills pills** always have white text. `utils/pillColor.ts` picks each pill's gradient by target
+*luminance* rather than HSL lightness, so white text keeps ≥ 4.5:1 on every hue (yellow and green are
+far brighter than blue at equal HSL lightness). Tune `LUMA_LIGHT_END` / `LUMA_DARK_END` to make them
+lighter or darker.
+
+## Scenes (WebGL mode)
+
+Every page except the landing page is one photograph drawn by `PhotoScene.tsx`
+(orthographic quad + `ShaderMaterial`, "object-fit: cover" maths) with a few restrained
+effects from `photoShaders.ts`. Textures are sampled raw so the pixels match the photo.
+
+| Route | Photo (`public/scenes/`) | Effects |
+|---|---|---|
+| `/` | — | Swirling accretion disc, `BlackHoleScene.tsx` |
+| `/about` | `about-forest.jpg` (mirrored, as in Figma) | light rays fanning from the clearing, drifting mist, dappled leaves, dust; **tied to the soundscape** — wind gusts swell the rays and sway the foliage, bird calls flash the clearing |
+| `/work-experience` | `work-city-night.jpg` | twinkling lamps; trams, cabs and headlights streaking along the roads in both directions |
+| `/education` | `education-river.jpg` | water ripples; the sun and its glitter/haze drift between deep amber and gold — always sunset, never daylight (photographer's credit left untouched) |
+| `/projects` | `projects-taxi.jpg` | falling rain in three depths, splashes and ripples on the wet road |
+| `/skills` | `skills-gate.jpg` (Biswa Bangla Gate) | pixelated to a coarse block grid + colour quantization (retro 8-bit look); breathing sunset, drifting haze, lights running along the flyover, roundabout and carriageways, all sampled at block resolution |
+| loader | — | Star field (canvas), `StarfieldScene.tsx` |
+
+Photo credits and licence notes are in `LICENSES.md`. Swap a photo by replacing the
+file (same name) or changing `src` in the matching `*Scene.tsx`; pointer parallax is
+off under `prefers-reduced-motion`, which also freezes the effects.
+
+**Sound-reactive light.** `AudioContext.getLevels()` reads an analyser that listens ahead of the
+volume control and returns `{ low, high }` (0..1; wind/rumble and bright sounds like bird calls).
+`PhotoScene` feeds them to the shader as `uLow` / `uHigh`; only the About scene uses them today.
+The calibration constants at the top of `AudioContext.tsx` were measured on the forest soundscape.
+
+**Sound is WebGL-only.** `PageShell` renders `<SoundToggle />` (and plays anything at all) only
+when `mode === "webgl"`; the gradient themes are silent, and switching to gradients mid-session
+(a WebGL failure) stops whatever was playing. There's no music setting to turn back on in
+gradient mode — the toggle simply isn't there.
+
+**Animation timing runs on wall-clock time** (`performance.now()`), not an accumulated per-frame
+delta — a capped delta-per-frame makes simulated time crawl behind real time on a slow GPU, since
+each frame can only advance the cap even when far more real time has passed. `PhotoScene.tsx`.
+
+**Shader safety net.** If an effect shader fails to compile on some GPU, `PhotoScene` logs the error and
+shows the plain photograph instead (and only falls back to gradients if that fails too).
+
+## Resume route
+
+`/resume` is adapted from the `page.tsx` you provided, wired to the same
+`DataContext` (so it picks up the region-aware phone number and the
+Remote-relabelled work experience automatically) and styled with your
+`resume.css`, ported to `resume.scss`. It referenced six icon SVGs at
+`/assets/logo/*.svg` that weren't in the upload — I supplied plain line-icon
+placeholders in `public/assets/logo/`; swap those for your real ones anytime,
+same file names. The PDF export button dynamically imports `html2pdf.js`
+(listed as an optional dependency) and falls back to `window.print()` if
+that's unavailable.
+
+## Responsive breakpoints
+
+Defined once in `src/styles/variables.scss`, used everywhere via
+`@include respond(name)`:
+
+```
+mobile   0px      tablet   600px     laptop   1024px  (11–15" laptops)
+desktop  1440px   big-24   1920px    big-32   2560px
+```
+
+## Fixed: blank screen after the loader
+
+If you saw the loading screens play through and then land on a completely
+empty `<div id="root"></div>`, that was a real bug — the landing page's
+Three.js black hole had no guard around WebGL context creation. In some
+environments (blocked/disabled GPU access, sandboxed preview iframes,
+`--disable-gpu`-style restrictions, certain "insecure connection" preview
+tools) `new THREE.WebGLRenderer()` throws, and with no error boundary
+anywhere in the tree, React's default behavior is to unmount everything —
+hence the totally empty root.
+
+Two things are fixed now:
+1. `BlackHoleScene.tsx` wraps WebGL setup in `try/catch` and falls back to a
+   CSS-only radial-gradient stand-in if WebGL is unavailable for any reason,
+   so the landing page (nav, hero, social icons, footer) still renders.
+2. A top-level `ErrorBoundary` wraps the whole app (loader included) as a
+   safety net for anything else that might throw in the future — it shows a
+   small recoverable message instead of a blank page.
+
+I also found and fixed a related issue while debugging this: the Google
+Fonts import was a CSS `@import` inside the bundled stylesheet, which is
+render-blocking — if that request is slow or unreachable, the whole page's
+first paint can stall behind it. Moved it to `<link rel="preconnect">` +
+`<link rel="stylesheet">` in `index.html` instead, which loads in parallel
+and doesn't block rendering. Verified by disabling WebGL entirely and by
+running the build in a network-sandboxed environment (fonts.googleapis.com
+blocked) — the page still renders correctly in both cases.
+
+## Known gaps / assumptions, worth a look before you ship
+
+- **Figma-verified**: nav order, the forest-inside-the-black-hole treatment on
+  the landing page, the resume icon (4th hero social icon, not a nav link),
+  the "Handjet" display font, the violet timeline accent, and the project
+  card buttons were all corrected against the real Figma file
+  (`OKoCQTUmOAnR9SAiha5ECt`, node `4116-777`) once it was connected. The
+  `Themes` nav slot is now an inert badge showing `logo.ico`, exactly where
+  the Figma "Themes" dropdown sits, per the brief.
+- **Region detection** for the phone number swap is a client-side timezone/locale
+  heuristic, not a geo-IP call — no network request, but not bulletproof against
+  VPNs.
+- **Background music is synthesized** (Web Audio oscillators/noise), not licensed
+  mp3s — so there's nothing to clear rights on, but if you'd rather have real
+  recordings, swap them in at `src/audio/soundscapes.ts`.
+- **Bundle is ~680KB** before gzip (mostly Three.js + React). Fine for a
+  portfolio; flagged in the README if you want to lazy-load the black hole
+  scene later.
+- The six icon SVGs your `resume.css` expected at `/assets/logo/*.svg` weren't
+  in your upload, so I added plain placeholder line icons at that path — swap
+  them for your real ones anytime.
+- Everything was verified with a headless-Chromium screenshot pass against a
+  production build (every route, plus mobile at 390px with the hamburger menu
+  open) rather than guessed from code alone.

@@ -1,0 +1,107 @@
+@use "../styles/variables" as v;
+@use "../styles/theme" as t;
+
+.hero {
+  // nav + content top/bottom padding (18px + 30px) + footer pill (~62px)
+  min-height: calc(100dvh - #{v.$nav-height} - 110px);
+  display: flex;
+  align-items: center;
+}
+
+.card {
+  max-width: 560px;
+  padding: clamp(24px, 4vw, 40px);
+  @include t.themed-glass(rgba(10, 8, 6, 0.5), 22px);
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: v.$font-display;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: v.$color-ink-dim;
+}
+
+.name {
+  font-size: clamp(38px, 6vw, 64px);
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+  text-shadow: var(--th-heading-shadow, 0 4px 40px rgba(0, 0, 0, 0.85));
+
+  @include v.respond(big-24) { font-size: 76px; }
+  @include v.respond(big-32) { font-size: 92px; }
+}
+
+.typed {
+  margin: 6px 0 0;
+  font-family: v.$font-display;
+  font-size: clamp(17px, 2.4vw, 24px);
+  color: v.$color-accent;
+  min-height: 1.4em;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 3px;
+  background: v.$color-accent;
+  vertical-align: -0.15em;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.socials {
+  margin-top: 22px;
+  display: flex;
+  gap: 12px;
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    color: v.$color-ink;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid v.$color-edge;
+    transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+
+    &:hover { background: v.$color-accent; color: #1a1206; transform: translateY(-2px); }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Gradient (no-WebGL) landing — Figma node 4122:58: a 498×252 pill card sitting
+// bottom-left, centred text, plain icons. Text colour follows the active theme.
+// ---------------------------------------------------------------------------
+:global([data-mode="gradient"]) {
+  .hero {
+    max-width: none;
+    margin: 0;
+    align-items: flex-end;
+    padding-left: clamp(18px, 3.6vw, 51px);
+    padding-bottom: clamp(24px, 6vh, 64px);
+  }
+
+  .card {
+    width: min(498px, 100%);
+    text-align: center;
+  }
+
+  .eyebrow { color: var(--th-ink-dim); }
+  .typed { color: var(--th-ink); font-size: clamp(16px, 1.5vw, 20px); }
+  .caret { background: var(--th-ink); }
+
+  .socials {
+    justify-content: center;
+
+    a {
+      color: var(--th-ink);
+      background: transparent;
+      border-color: transparent;
+      width: 32px; height: 32px;
+
+      &:hover { background: var(--th-chrome-bg); color: var(--th-ink); }
+    }
+  }
+}
