@@ -73,7 +73,7 @@ export function samplePortrait(img: RawImage, targetCount: number, rng: () => nu
         const gy = at(x - 1, y + 1) + 2 * at(x, y + 1) + at(x + 1, y + 1) - at(x - 1, y - 1) - 2 * at(x, y - 1) - at(x + 1, y - 1);
         // 4 is the largest single-axis Sobel response for luminance in 0..1.
         const edge = Math.min(1, Math.hypot(gx, gy) / 4);
-        total += 0.4 + 2.0 * saturation + 3.0 * edge;
+        total += 0.8 + 2.0 * saturation + 3.0 * edge;
       }
       cumulative[i] = total;
     }
