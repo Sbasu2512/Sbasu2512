@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type MutableRefObject } from "react";
 import * as THREE from "three";
 import { useRenderMode } from "@/hooks/useRenderMode";
-import { samplePortrait, type RawImage } from "../portrait/samplePortrait";
+import { inpaintRect, samplePortrait, type RawImage } from "../portrait/samplePortrait";
 import { pointBudget, dotSizeScale } from "../portrait/portraitConfig";
 import { curtainCover } from "./curtainCover";
 import { STAGE_VERT, STAGE_FRAG } from "./stageShaders";
@@ -28,8 +28,10 @@ const DEFAULT_REGION = { top: 0.1, height: 0.58 };
 const MAX_SAMPLE_EDGE = 1024;
 const LOAD_TIMEOUT_MS = 8000;
 const SETTLED_TIME = 10; // seconds: far past the eruption
-// Gemini sparkle mark on the illustration (image fractions, y from the top); it must never become dots.
-const ILLUSTRATION_EXCLUDE = [{ x0: 0.897, y0: 0.81, x1: 0.93, y1: 0.87 }];
+// Gemini sparkle mark on the illustration (image fractions, y from the top). It must never become dots, and
+// excluding it would leave a hole in the curtain, so it is painted over with curtain texture from its right.
+const SPARKLE_RECT = { x0: 0.889, y0: 0.805, x1: 0.932, y1: 0.878 };
+const SPARKLE_SOURCE_DX = 0.04;
 const ILLUSTRATION_LIFT = 0.22;
 
 function loadRaw(src: string): Promise<{ raw: RawImage; aspect: number }> {
@@ -267,7 +269,8 @@ export default function StageScene({ portraitSrc, illustrationSrc, progressRef, 
           window.clearTimeout(loadTimer);
           const count = pointBudget(mount.clientWidth, mount.clientHeight, dpr);
           const c0 = samplePortrait(portrait.raw, count);
-          const c2 = samplePortrait(illus.raw, count, Math.random, { exclude: ILLUSTRATION_EXCLUDE, liftFloor: ILLUSTRATION_LIFT });
+          inpaintRect(illus.raw, SPARKLE_RECT, SPARKLE_SOURCE_DX);
+          const c2 = samplePortrait(illus.raw, count, Math.random, { liftFloor: ILLUSTRATION_LIFT });
           if (c0.count === 0) throw new Error("portrait has no foreground pixels");
           if (c2.count === 0) throw new Error("illustration has no foreground pixels");
 

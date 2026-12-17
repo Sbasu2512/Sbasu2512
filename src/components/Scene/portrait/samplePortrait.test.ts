@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { samplePortrait, liftDark, mulberry32, type RawImage } from "./samplePortrait";
+import { samplePortrait, liftDark, inpaintRect, mulberry32, type RawImage } from "./samplePortrait";
 
 type Px = [number, number, number, number];
 
@@ -136,5 +136,24 @@ describe("samplePortrait options", () => {
     }
     const plain = samplePortrait(img, 100, mulberry32(5));
     expect(plain.colors[2]).toBeCloseTo(60 / 255, 5);
+  });
+});
+
+describe("inpaintRect", () => {
+  const W = 20;
+  const H = 10;
+  const img = () => makeImage(W, H, (x) => (x < 10 ? [200, 0, 0, 255] : [0, 0, 200, 255]));
+  const px = (im: RawImage, x: number, y: number) => Array.from(im.data.slice((y * W + x) * 4, (y * W + x) * 4 + 4));
+
+  it("copies pixels from the shifted region into the rect and leaves the rest alone", () => {
+    const im = inpaintRect(img(), { x0: 0.1, y0: 0.2, x1: 0.3, y1: 0.6 }, 0.5); // source is 10 px to the right
+    expect(px(im, 3, 3)).toEqual([0, 0, 200, 255]); // inside the rect: now blue
+    expect(px(im, 1, 3)).toEqual([200, 0, 0, 255]); // outside the rect: still red
+    expect(px(im, 3, 8)).toEqual([200, 0, 0, 255]); // below the rect: still red
+  });
+
+  it("clamps the source at the image edge", () => {
+    const im = inpaintRect(img(), { x0: 0.8, y0: 0, x1: 1, y1: 1 }, 0.5);
+    expect(px(im, 19, 0)).toEqual([0, 0, 200, 255]);
   });
 });

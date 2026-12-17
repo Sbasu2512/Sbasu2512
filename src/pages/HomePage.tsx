@@ -1,42 +1,97 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import PageShell from "@/components/PageShell/PageShell";
-import PortraitScene from "@/components/Scene/portrait/PortraitScene";
+import StageScene, { type StageProgress } from "@/components/Scene/stage/StageScene";
+import { SPACER_VH } from "@/components/Scene/stage/stageMath";
 import { useData } from "@/context/DataContext";
+import { useRenderMode } from "@/hooks/useRenderMode";
+import { useStageScroll } from "@/hooks/useStageScroll";
 import { useTypewriter } from "@/hooks/useTypewriter";
 import styles from "./HomePage.module.scss";
 
 export default function HomePage() {
-  const { info } = useData();
-  const typed = useTypewriter(info.personal.typewritter_words);
+  const { mode } = useRenderMode();
+  return mode === "webgl" ? <StageHome /> : <GradientHome />;
+}
 
+/** Gradient mode: the original landing, untouched. */
+function GradientHome() {
   return (
-    <PageShell scene={<PortraitScene src="/hero/portrait.jpg" />} sceneKey="blackhole" theme="home" scrim="edge">
+    <PageShell scene={null} sceneKey="blackhole" theme="home" scrim="edge">
       <div className={[styles.hero, "container"].join(" ")}>
-        <div className={styles.card}>
-          <h1 className={styles.name}>{info.personal.name}</h1>
-          <p className={styles.typed} aria-live="polite">
-            {typed}
-            <span className={styles.caret} aria-hidden="true" />
-          </p>
-
-          {/* Order mirrors the Figma hero: mail, LinkedIn, GitHub, then resume */}
-          <div className={styles.socials}>
-            <a href={`mailto:${info.personal.email}`} aria-label="Email">
-              <MailIcon />
-            </a>
-            <a href={info.personal.linkedin_url} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-              <LinkedInIcon />
-            </a>
-            <a href={info.personal.github_url} target="_blank" rel="noreferrer" aria-label="GitHub">
-              <GitHubIcon />
-            </a>
-            <Link to={info.personal.resume} aria-label="Resume">
-              <ResumeIcon />
-            </Link>
-          </div>
-        </div>
+        <HeroCard />
       </div>
     </PageShell>
+  );
+}
+
+/**
+ * WebGL mode: one fixed screen driven by scroll. The portrait dissolves into a curtain, the curtain is drawn
+ * aside, and the "Who Am I" copy appears. No nav: the page never navigates, only the frame changes.
+ */
+function StageHome() {
+  const { info } = useData();
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const progressRef = useRef<StageProgress>({ toCurtain: 0, open: 0 });
+  useStageScroll(containerRef, progressRef);
+
+  const paragraphs = info.personal.about_me.split(/\n\n+/).filter(Boolean);
+  // Short lines without a full stop ("Outside the Code") are sub-headings in the source copy.
+  const isHeading = (p: string) => p.length < 40 && !/[.!?]$/.test(p);
+
+  return (
+    <PageShell
+      bare
+      scene={<StageScene portraitSrc="/hero/portrait.jpg" illustrationSrc="/hero/curtain.jpg" progressRef={progressRef} />}
+      sceneKey="blackhole"
+      theme="home"
+      scrim="edge"
+    >
+      <div ref={containerRef} className={styles.stage} data-card-on="true" data-about-on="false">
+        <div className={styles.spacer} style={{ height: `${SPACER_VH}vh` }} aria-hidden="true" />
+        <div className={styles.cardLayer}>
+          <div className={[styles.hero, "container"].join(" ")}>
+            <HeroCard />
+          </div>
+        </div>
+        <section className={styles.about} aria-label="Who Am I">
+          <h2 className={styles.aboutHeading}>Who Am I</h2>
+          <div className={styles.aboutCopy}>
+            {paragraphs.map((p, i) => (isHeading(p) ? <h3 key={i}>{p}</h3> : <p key={i}>{p}</p>))}
+          </div>
+        </section>
+      </div>
+    </PageShell>
+  );
+}
+
+function HeroCard() {
+  const { info } = useData();
+  const typed = useTypewriter(info.personal.typewritter_words);
+  return (
+    <div className={styles.card}>
+      <h1 className={styles.name}>{info.personal.name}</h1>
+      <p className={styles.typed} aria-live="polite">
+        {typed}
+        <span className={styles.caret} aria-hidden="true" />
+      </p>
+
+      {/* Order mirrors the Figma hero: mail, LinkedIn, GitHub, then resume */}
+      <div className={styles.socials}>
+        <a href={`mailto:${info.personal.email}`} aria-label="Email">
+          <MailIcon />
+        </a>
+        <a href={info.personal.linkedin_url} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+          <LinkedInIcon />
+        </a>
+        <a href={info.personal.github_url} target="_blank" rel="noreferrer" aria-label="GitHub">
+          <GitHubIcon />
+        </a>
+        <Link to={info.personal.resume} aria-label="Resume">
+          <ResumeIcon />
+        </Link>
+      </div>
+    </div>
   );
 }
 

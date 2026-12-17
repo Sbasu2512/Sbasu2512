@@ -32,6 +32,27 @@ export interface SampleOptions {
   liftFloor?: number;
 }
 
+/**
+ * Paints over `rect` (image fractions, y from the top) with the pixels found `dxFraction` of the image
+ * width to its right (negative = left), clamped to the image. Used to remove a stray mark by copying
+ * nearby texture over it. Mutates and returns `img`.
+ */
+export function inpaintRect(img: RawImage, rect: Rect, dxFraction: number): RawImage {
+  const { data, width: w, height: h } = img;
+  const x0 = Math.max(0, Math.floor(rect.x0 * w));
+  const x1 = Math.min(w, Math.ceil(rect.x1 * w));
+  const y0 = Math.max(0, Math.floor(rect.y0 * h));
+  const y1 = Math.min(h, Math.ceil(rect.y1 * h));
+  const dx = Math.round(dxFraction * w);
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const sx = Math.min(w - 1, Math.max(0, x + dx));
+      data.copyWithin((y * w + x) * 4, (y * w + sx) * 4, (y * w + sx) * 4 + 4);
+    }
+  }
+  return img;
+}
+
 /** Lifts a colour's luminance to at least `floor` by mixing toward white; bright colours pass through unchanged. */
 export function liftDark(r: number, g: number, b: number, floor: number): [number, number, number] {
   const l = 0.299 * r + 0.587 * g + 0.114 * b;

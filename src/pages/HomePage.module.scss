@@ -161,12 +161,66 @@
 }
 
 // ---------------------------------------------------------------------------
-// WebGL landing: the dot portrait fills the upper part of the screen (see PortraitScene's
-// default region), so the card is a compact, centred dialog sitting just below it.
-// Scoped to WebGL mode so the gradient landing above is untouched.
+// WebGL stage: one fixed screen driven by scroll (see StageScene / useStageScroll). The page itself is just
+// a tall invisible spacer; the name card and the "Who Am I" copy are fixed overlays whose opacity follows
+// the scroll through --stage-card / --stage-about. Scoped to WebGL mode so the gradient landing is untouched.
 // ---------------------------------------------------------------------------
+.spacer { width: 1px; }
+
+.cardLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  opacity: var(--stage-card, 1);
+  pointer-events: none;
+}
+
+.about {
+  position: fixed;
+  z-index: 2;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(46vw, 1200px);
+  padding-left: clamp(40px, 5vw, 140px);
+  opacity: var(--stage-about, 0);
+  pointer-events: none;
+  color: v.$color-ink;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.85);
+}
+
+.aboutHeading {
+  margin: 0 0 clamp(14px, 1.4vw, 32px);
+  font-size: clamp(40px, min(3.6vw, 6.4vh), 96px); // sized from the smaller of width/height so ultrawide screens don't overflow
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+}
+
+.aboutCopy {
+  font-size: clamp(14px, min(0.9vw, 1.6vh), 24px);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+
+  p { margin: 0 0 0.9em; }
+  h3 {
+    margin: 1.1em 0 0.4em;
+    font-family: v.$font-display;
+    font-size: 1.15em;
+    color: v.$color-accent;
+  }
+}
+
+.stage[data-about-on="true"] .about { pointer-events: auto; }
+
+// Reduced motion: no scrubbing, so the overlays fade between their two states instead.
+.stage[data-reduce="true"] {
+  .cardLayer, .about { transition: opacity 0.4s ease; }
+}
+
 :global([data-mode="webgl"]) {
-  .hero {
+  .cardLayer .hero {
+    min-height: 100dvh;
+    padding-bottom: 92px; // keeps the card where the portrait review placed it, clear of the dots
     align-items: flex-end;
     justify-content: center;
   }
@@ -176,10 +230,13 @@
     max-width: none;
     padding: clamp(18px, 1.6vw, 30px) clamp(24px, 2.4vw, 48px);
     text-align: center;
+    pointer-events: auto;
     // Sized from the viewport so the whole dialog stays below the portrait on tall and wide screens.
     @include v.respond(big-24) { width: min(760px, 100%); }
     @include v.respond(big-32) { width: min(980px, 100%); }
   }
+
+  .stage[data-card-on="false"] .card { pointer-events: none; }
 
   .name { font-size: clamp(34px, 3.2vw, 84px); }
   .typed { font-size: clamp(16px, 1.5vw, 34px); }
