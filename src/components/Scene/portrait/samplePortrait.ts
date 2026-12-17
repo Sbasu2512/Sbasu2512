@@ -17,6 +17,29 @@ export interface PointCloud {
   aspect: number;
 }
 
+/** A rectangle in image fractions (0..1); y is measured from the top of the image. */
+export interface Rect {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
+
+export interface SampleOptions {
+  /** Regions treated as background (never sampled), e.g. a stray watermark. */
+  exclude?: Rect[];
+  /** Minimum relative luminance (0..1) for sampled colours; darker ones are mixed toward white. */
+  liftFloor?: number;
+}
+
+/** Lifts a colour's luminance to at least `floor` by mixing toward white; bright colours pass through unchanged. */
+export function liftDark(r: number, g: number, b: number, floor: number): [number, number, number] {
+  const l = 0.299 * r + 0.587 * g + 0.114 * b;
+  if (l >= floor || l >= 1) return [r, g, b];
+  const t = (floor - l) / (1 - l);
+  return [r + (1 - r) * t, g + (1 - g) * t, b + (1 - b) * t];
+}
+
 /** Small seedable PRNG so sampling can be made deterministic in tests. */
 export function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
@@ -42,7 +65,8 @@ const EMPTY: Omit<PointCloud, "aspect"> = {
  * outline, glasses, hair and shirt read clearly. Points are drawn with replacement and jittered
  * inside their pixel, so asking for more points than pixels never stacks duplicates.
  */
-export function samplePortrait(img: RawImage, targetCount: number, rng: () => number = Math.random): PointCloud {
+export function samplePortrait(img: RawImage, targetCount: number, rng: () => number = Math.random, opts: SampleOptions = {}): PointCloud {
+  const exclude = opts.exclude ?? [];
   const { data, width: w, height: h } = img;
   const aspect = w / h;
   if (targetCount <= 0 || w === 0 || h === 0) return { ...EMPTY, aspect };
@@ -66,7 +90,10 @@ export function samplePortrait(img: RawImage, targetCount: number, rng: () => nu
       const a = data[i * 4 + 3];
       const max = Math.max(r, g, b);
       const min = Math.min(r, g, b);
-      const background = a < 16 || (min >= 235 && max - min <= 20);
+      const fx = (x + 0.5) / w;
+      const fy = (y + 0.5) / h;
+      const excluded = exclude.some((r) => fx >= r.x0 && fx < r.x1 && fy >= r.y0 && fy < r.y1);
+      const background = excluded || a < 16 || (min >= 235 && max - min <= 20);
       if (!background) {
         const saturation = max === 0 ? 0 : (max - min) / max;
         const gx = at(x + 1, y - 1) + 2 * at(x + 1, y) + at(x + 1, y + 1) - at(x - 1, y - 1) - 2 * at(x - 1, y) - at(x - 1, y + 1);
@@ -99,9 +126,13 @@ export function samplePortrait(img: RawImage, targetCount: number, rng: () => nu
     positions[p * 3] = ((px + rng()) / w * 2 - 1) * aspect;
     positions[p * 3 + 1] = 1 - ((py + rng()) / h) * 2;
     positions[p * 3 + 2] = 0;
-    colors[p * 3] = data[lo * 4] / 255;
-    colors[p * 3 + 1] = data[lo * 4 + 1] / 255;
-    colors[p * 3 + 2] = data[lo * 4 + 2] / 255;
+    let cr = data[lo * 4] / 255;
+    let cg = data[lo * 4 + 1] / 255;
+    let cb = data[lo * 4 + 2] / 255;
+    if (opts.liftFloor !== undefined) [cr, cg, cb] = liftDark(cr, cg, cb, opts.liftFloor);
+    colors[p * 3] = cr;
+    colors[p * 3 + 1] = cg;
+    colors[p * 3 + 2] = cb;
     seeds[p] = rng();
   }
   return { count: targetCount, positions, colors, seeds, aspect };

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { samplePortrait, mulberry32, type RawImage } from "./samplePortrait";
+import { samplePortrait, liftDark, mulberry32, type RawImage } from "./samplePortrait";
 
 type Px = [number, number, number, number];
 
@@ -88,5 +88,53 @@ describe("samplePortrait", () => {
       expect(cloud.positions[i * 3 + 1]).toBeGreaterThan(0);
       expect(Math.abs(cloud.positions[i * 3])).toBeLessThanOrEqual(2);
     }
+  });
+});
+
+const lum = (r: number, g: number, b: number) => 0.299 * r + 0.587 * g + 0.114 * b;
+
+describe("liftDark", () => {
+  it("raises a dark colour to the luminance floor without darkening any channel", () => {
+    const [r, g, b] = liftDark(0.05, 0.08, 0.2, 0.22);
+    expect(lum(r, g, b)).toBeGreaterThanOrEqual(0.22 - 1e-6);
+    expect(r).toBeGreaterThanOrEqual(0.05);
+    expect(g).toBeGreaterThanOrEqual(0.08);
+    expect(b).toBeGreaterThanOrEqual(0.2);
+  });
+
+  it("leaves a bright colour unchanged", () => {
+    expect(liftDark(0.9, 0.8, 0.7, 0.22)).toEqual([0.9, 0.8, 0.7]);
+  });
+});
+
+describe("samplePortrait options", () => {
+  const BLUE: Px = [40, 60, 120, 255];
+
+  it("never samples inside an exclude rect", () => {
+    const img = makeImage(10, 10, () => BLUE);
+    const cloud = samplePortrait(img, 500, mulberry32(3), { exclude: [{ x0: 0.5, y0: 0, x1: 1, y1: 1 }] });
+    expect(cloud.count).toBe(500);
+    for (let i = 0; i < cloud.count; i++) expect(cloud.positions[i * 3]).toBeLessThan(0);
+  });
+
+  it("returns no points when the exclude rect covers the whole image", () => {
+    const img = makeImage(10, 10, () => BLUE);
+    expect(samplePortrait(img, 100, mulberry32(3), { exclude: [{ x0: 0, y0: 0, x1: 1, y1: 1 }] }).count).toBe(0);
+  });
+
+  it("measures exclude rects from the top of the image", () => {
+    const img = makeImage(10, 10, () => BLUE);
+    const cloud = samplePortrait(img, 400, mulberry32(4), { exclude: [{ x0: 0, y0: 0, x1: 1, y1: 0.5 }] });
+    for (let i = 0; i < cloud.count; i++) expect(cloud.positions[i * 3 + 1]).toBeLessThan(0);
+  });
+
+  it("lifts dark colours to liftFloor and leaves colours alone without it", () => {
+    const img = makeImage(10, 10, () => [10, 20, 60, 255]);
+    const lifted = samplePortrait(img, 100, mulberry32(5), { liftFloor: 0.5 });
+    for (let i = 0; i < lifted.count; i++) {
+      expect(lum(lifted.colors[i * 3], lifted.colors[i * 3 + 1], lifted.colors[i * 3 + 2])).toBeGreaterThanOrEqual(0.5 - 1e-3);
+    }
+    const plain = samplePortrait(img, 100, mulberry32(5));
+    expect(plain.colors[2]).toBeCloseTo(60 / 255, 5);
   });
 });
