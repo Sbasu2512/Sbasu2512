@@ -10,7 +10,7 @@ export default function HomePage() {
   const typed = useTypewriter(info.personal.typewritter_words);
 
   return (
-    <PageShell scene={<PortraitScene src="/hero/portrait.jpg" />} sceneKey="blackhole" theme="home">
+    <PageShell scene={<PortraitScene src="/hero/portrait.jpg" />} sceneKey="blackhole" theme="home" scrim="edge">
       <div className={[styles.hero, "container"].join(" ")}>
         <div className={styles.card}>
           <h1 className={styles.name}>{info.personal.name}</h1>

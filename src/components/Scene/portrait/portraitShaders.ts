@@ -10,6 +10,7 @@ attribute float aSeed;
 uniform float uTime;
 uniform float uScale;
 uniform float uDpr;
+uniform float uSizeScale;
 uniform vec2 uCenter;
 uniform vec2 uMouse;
 
@@ -39,10 +40,10 @@ void main() {
   p += normalize(d + vec2(1e-5)) * k * k * 0.06 * settled;
 
   gl_Position = projectionMatrix * vec4(p * uScale + uCenter, 0.0, 1.0);
-  gl_PointSize = 1.9 * uDpr * (0.8 + 0.6 * aSeed) * (1.0 + (1.0 - e) * 1.2);
+  gl_PointSize = 1.9 * uDpr * uSizeScale * (0.8 + 0.6 * aSeed) * (1.0 + (1.0 - e) * 1.2);
 
   // Hot ember while in flight, true colour on arrival.
-  vColor = mix(vec3(1.0, 0.55, 0.15), min(aColor * 1.25, vec3(1.0)), smoothstep(0.1, 0.8, e));
+  vColor = mix(vec3(1.0, 0.55, 0.15), aColor, smoothstep(0.1, 0.8, e));
   vAlpha = smoothstep(0.0, 0.12, t);
 }
 `;
@@ -54,7 +55,7 @@ varying float vAlpha;
 
 void main() {
   float d = length(gl_PointCoord - vec2(0.5));
-  float a = smoothstep(0.5, 0.15, d) * vAlpha;
+  float a = (1.0 - smoothstep(0.15, 0.5, d)) * vAlpha;
   if (a < 0.01) discard;
   gl_FragColor = vec4(vColor, a);
 }

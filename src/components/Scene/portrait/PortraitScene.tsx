@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { useRenderMode } from "@/hooks/useRenderMode";
 import { samplePortrait } from "./samplePortrait";
-import { pointBudget } from "./portraitConfig";
+import { pointBudget, dotSizeScale } from "./portraitConfig";
 import { PORTRAIT_VERT, PORTRAIT_FRAG } from "./portraitShaders";
 import styles from "../Scene.module.scss";
 
@@ -65,6 +65,7 @@ export default function PortraitScene({ src, region = DEFAULT_REGION }: Portrait
         uTime: { value: reduce ? SETTLED_TIME : 0 },
         uScale: { value: 1 },
         uDpr: { value: dpr },
+        uSizeScale: { value: 1 },
         uCenter: { value: new THREE.Vector2(0, 0) },
         uMouse: { value: new THREE.Vector2(9999, 9999) }, // far away until the pointer moves
       };
@@ -91,6 +92,7 @@ export default function PortraitScene({ src, region = DEFAULT_REGION }: Portrait
         camera.bottom = -h / 2;
         camera.updateProjectionMatrix();
         uniforms.uScale.value = (r.height * h) / 2; // the portrait is 2 units tall
+        uniforms.uSizeScale.value = dotSizeScale(uniforms.uScale.value);
         uniforms.uCenter.value.set(0, (0.5 - r.top - r.height / 2) * h);
         if (reduce && built) draw();
       }
@@ -212,6 +214,7 @@ export default function PortraitScene({ src, region = DEFAULT_REGION }: Portrait
         geometry?.dispose();
         material?.dispose();
         renderer.dispose();
+        renderer.forceContextLoss(); // dispose() alone leaves the GPU context alive until garbage collection
         if (renderer.domElement.parentElement === mount) mount.removeChild(renderer.domElement);
       } catch {
         // already torn down
