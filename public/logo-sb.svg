@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="SB">
+  <!-- Placeholder monogram. Replace this file with the real high-resolution SB logo (same path). -->
+  <circle cx="128" cy="128" r="124" fill="#eef1f4"/>
+  <circle cx="128" cy="128" r="116" fill="none" stroke="#1f3a52" stroke-opacity="0.25" stroke-width="3"/>
+  <text x="128" y="156" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="112" font-weight="700" fill="#1f3a52">Sb</text>
+</svg>

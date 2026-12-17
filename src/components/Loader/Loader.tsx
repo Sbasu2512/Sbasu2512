@@ -1,73 +1,86 @@
-import { useEffect, useMemo, useState } from "react";
-import { useData } from "@/context/DataContext";
+import { useEffect, useRef, useState } from "react";
 import { useAudio } from "@/context/AudioContext";
-import StarfieldScene from "@/components/Scene/StarfieldScene";
+import { LOADER_MS, ringProgress, spinAngle } from "./loaderMath";
 import styles from "./Loader.module.scss";
 
-const STAGE_MS = 1350;
+const LOGO_SRC = "/logo-sb.svg";
+const FALLBACK_LOGO_SRC = "/logo.png";
+const PORTRAIT_SRC = "/hero/portrait.jpg";
+const REDUCED_MOTION_MS = 600;
+const LEAVE_MS = 650;
+const RING_RADIUS = 74;
+const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
 
+/** The SB logo spins (eased) inside a thin progress ring, then fades into the landing page. */
 export default function Loader({ onDone }: { onDone: () => void }) {
-  const { info } = useData();
   const { setScene } = useAudio();
-  const stages = info.loader.stages;
-  const [stageIndex, setStageIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
-  const [dots, setDots] = useState(1);
+  const logoRef = useRef<HTMLImageElement | null>(null);
+  const ringRef = useRef<SVGCircleElement | null>(null);
+  const onDoneRef = useRef(onDone);
+  onDoneRef.current = onDone;
+  const [logoSrc, setLogoSrc] = useState(LOGO_SRC);
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => setScene("space"), [setScene]);
 
+  // Start fetching the hero portrait while the logo spins, so the dots can build the moment we leave.
   useEffect(() => {
-    const dotTimer = setInterval(() => setDots((d) => (d % 3) + 1), 380);
-    return () => clearInterval(dotTimer);
+    new Image().src = PORTRAIT_SRC;
   }, []);
 
   useEffect(() => {
-    if (stageIndex >= stages.length) {
-      setLeaving(true);
-      const t = setTimeout(onDone, 650);
-      return () => clearTimeout(t);
-    }
-    const advance = setTimeout(() => setStageIndex((i) => i + 1), STAGE_MS);
-    return () => clearTimeout(advance);
-  }, [stageIndex, stages.length, onDone]);
-
-  useEffect(() => {
-    const total = stages.length * STAGE_MS;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const duration = reduce ? REDUCED_MOTION_MS : LOADER_MS;
     const start = performance.now();
     let raf = 0;
-    function tick(now: number) {
-      const pct = Math.min(100, ((now - start) / total) * 100);
-      setProgress(pct);
-      if (pct < 100) raf = requestAnimationFrame(tick);
-    }
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [stages.length]);
+    let doneTimer = 0;
+    let finished = false;
 
-  const stage = stages[Math.min(stageIndex, stages.length - 1)];
-  const remainingMinutes = useMemo(() => Math.max(0, Math.round(((100 - progress) / 100) * 4)), [progress]);
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      if (logoRef.current && !reduce) logoRef.current.style.transform = `rotate(${spinAngle(elapsed, duration)}rad)`;
+      if (ringRef.current) ringRef.current.style.strokeDashoffset = String(RING_LENGTH * (1 - ringProgress(elapsed, duration)));
+      if (elapsed < duration) {
+        raf = requestAnimationFrame(tick);
+      } else if (!finished) {
+        finished = true;
+        setLeaving(true);
+        doneTimer = window.setTimeout(() => onDoneRef.current(), LEAVE_MS);
+      }
+    };
+    raf = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(doneTimer);
+    };
+  }, []);
 
   return (
-    <div className={[styles.loader, leaving ? styles.leaving : ""].join(" ")} role="status" aria-live="polite">
-      <StarfieldScene speed={26} />
-      <div className={styles.panel}>
-        <h1 className={styles.title}>{stage.title}</h1>
-        <p className={styles.sub}>
-          {stage.sub}
-          <span className={styles.dots} aria-hidden="true">{".".repeat(dots)}</span>
-        </p>
-        {stage.progress && (
-          <div className={styles.progressWrap}>
-            <div className={styles.progressTrack}>
-              <div className={styles.progressFill} style={{ width: `${progress}%` }} />
-            </div>
-            <div className={styles.progressMeta}>
-              <span>{Math.round(progress)}%</span>
-              <span>{remainingMinutes} min remaining</span>
-            </div>
-          </div>
-        )}
+    <div className={[styles.loader, leaving ? styles.leaving : ""].join(" ")} role="status" aria-label="Loading">
+      <div className={styles.stage}>
+        <svg className={styles.ring} viewBox="0 0 160 160" aria-hidden="true">
+          <circle className={styles.ringTrack} cx="80" cy="80" r={RING_RADIUS} />
+          <circle
+            ref={ringRef}
+            className={styles.ringFill}
+            cx="80"
+            cy="80"
+            r={RING_RADIUS}
+            strokeDasharray={RING_LENGTH}
+            strokeDashoffset={RING_LENGTH}
+          />
+        </svg>
+        <img
+          ref={logoRef}
+          className={styles.logo}
+          src={logoSrc}
+          alt=""
+          width={112}
+          height={112}
+          decoding="async"
+          onError={() => setLogoSrc((s) => (s === LOGO_SRC ? FALLBACK_LOGO_SRC : s))}
+        />
       </div>
     </div>
   );
