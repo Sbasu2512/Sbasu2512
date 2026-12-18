@@ -8,6 +8,9 @@ export interface CoverCloud {
   colors: Float32Array;
 }
 
+/** The cover cloud is generated once at this aspect; the shader stretches it to the viewport (no rebuild on resize). */
+export const COVER_ASPECT = 16 / 9;
+
 const NAVY: [number, number, number] = [0.16, 0.24, 0.5];
 const LUMA_FLOOR = 0.18; // keeps the darkest folds visible on the near-black background
 

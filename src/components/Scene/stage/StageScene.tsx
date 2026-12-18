@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { useRenderMode } from "@/hooks/useRenderMode";
 import { inpaintRect, samplePortrait, type RawImage } from "../portrait/samplePortrait";
 import { pointBudget, dotSizeScale } from "../portrait/portraitConfig";
-import { curtainCover } from "./curtainCover";
+import { COVER_ASPECT, curtainCover } from "./curtainCover";
 import { STAGE_VERT, STAGE_FRAG } from "./stageShaders";
 import { illustrationLayout, parseStageOverride, stageWeights } from "./stageMath";
 import styles from "../Scene.module.scss";
@@ -122,8 +122,6 @@ export default function StageScene({ portraitSrc, illustrationSrc, progressRef, 
 
       let built = false;
       let illusAspect = 16 / 9;
-      let coverAspect = 0;
-      let pointCount = 0;
       let lastKey = "";
 
       const draw = () => {
@@ -142,14 +140,6 @@ export default function StageScene({ portraitSrc, illustrationSrc, progressRef, 
         }
         return progressRef.current;
       };
-
-      function rebuildCover(vpAspect: number) {
-        if (!geometry || pointCount === 0) return;
-        const cover = curtainCover(pointCount, vpAspect);
-        geometry.setAttribute("aCover", new THREE.BufferAttribute(cover.positions, 3));
-        geometry.setAttribute("aColorCover", new THREE.BufferAttribute(cover.colors, 3));
-        coverAspect = vpAspect;
-      }
 
       function layout() {
         const w = Math.max(1, mount!.clientWidth);
@@ -173,8 +163,6 @@ export default function StageScene({ portraitSrc, illustrationSrc, progressRef, 
         uniforms.uSize0.value = dotSizeScale(uniforms.uScale0.value);
         uniforms.uSize2.value = dotSizeScale(il.scale);
 
-        const vpAspect = w / h;
-        if (built && Math.abs(vpAspect - coverAspect) / coverAspect > 0.02) rebuildCover(vpAspect);
         if (reduce && built) applyProgress(true);
       }
 
@@ -275,15 +263,16 @@ export default function StageScene({ portraitSrc, illustrationSrc, progressRef, 
           if (c2.count === 0) throw new Error("illustration has no foreground pixels");
 
           illusAspect = illus.aspect;
-          pointCount = count;
           geometry = new THREE.BufferGeometry();
           geometry.setAttribute("position", new THREE.BufferAttribute(c0.positions, 3));
           geometry.setAttribute("aColor0", new THREE.BufferAttribute(c0.colors, 3));
           geometry.setAttribute("aSeed", new THREE.BufferAttribute(c0.seeds, 1));
           geometry.setAttribute("aIllus", new THREE.BufferAttribute(c2.positions, 3));
           geometry.setAttribute("aColorIllus", new THREE.BufferAttribute(c2.colors, 3));
-          built = true; // rebuildCover and layout() read this
-          rebuildCover(Math.max(1, mount.clientWidth) / Math.max(1, mount.clientHeight));
+          const cover = curtainCover(count, COVER_ASPECT); // built once: the shader stretches it to the viewport
+          geometry.setAttribute("aCover", new THREE.BufferAttribute(cover.positions, 3));
+          geometry.setAttribute("aColorCover", new THREE.BufferAttribute(cover.colors, 3));
+          built = true; // layout() reads this
           layout(); // illustration layout depends on its aspect
 
           material = new THREE.ShaderMaterial({

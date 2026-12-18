@@ -1,3 +1,5 @@
+import { COVER_ASPECT } from "./curtainCover";
+
 /**
  * Stage shaders. Every dot has three homes: its portrait position (image units, `position`), its place in
  * the curtain that covers the screen (`aCover`, stage units: viewport height spans [-1, 1]) and its place in
@@ -37,11 +39,14 @@ const vec2 ORIGIN = vec2(0.0, -0.5);   // the eruption starts at the chest
 const float DURATION = 2.2;            // seconds for one dot to travel to its place
 const float MAX_DELAY = 0.9;           // seconds of per-dot stagger
 const vec3 EMBER = vec3(1.0, 0.55, 0.15);
+const float COVER_ASPECT = ${COVER_ASPECT.toFixed(4)};   // aspect the cover cloud was generated at
 
 void main() {
   // ---- Landing: eruption, shimmer, pointer repel (portrait units) ----
   vec2 target = position.xy;
   float t = clamp((uTime - aSeed * MAX_DELAY) / DURATION, 0.0, 1.0);
+  // The eruption belongs to the landing only: once the dissolve starts it is over, however recently the page loaded.
+  t = mix(1.0, t, 1.0 - smoothstep(0.0, 0.05, uToCurtain));
   float e = 1.0 - pow(1.0 - t, 3.0);   // easeOutCubic
 
   float a = aSeed * 43.9822;
@@ -61,14 +66,14 @@ void main() {
   // ---- Dissolve: portrait -> curtain (per-dot stagger, swirl, ember tint in flight) ----
   float dd = clamp(uToCurtain * 1.4 - aSeed * 0.4, 0.0, 1.0);
   float eD = smoothstep(0.0, 1.0, dd);
-  vec2 pxC = aCover.xy * uScaleStage;
+  float cx = aCover.x / COVER_ASPECT;                                   // -1..1 across the screen, any aspect
+  vec2 pxC = vec2(cx * uHalfW, aCover.y * uScaleStage);
   vec2 swirlD = vec2(sin(aSeed * 37.0 + dd * 6.0), cos(aSeed * 29.0 + dd * 5.0)) * 0.18 * uScaleStage * sin(dd * 3.14159);
   vec2 pos = mix(px0, pxC, eD) + swirlD;
   vec3 col = mix(aColor0, aColorCover, eD);
 
   // ---- Open: curtain gathers to the right edge (folds ripple), then dots settle into the illustration ----
-  float aspect = uHalfW / uScaleStage;
-  float u = clamp((aCover.x / aspect + 1.0) * 0.5, 0.0, 1.0);          // 0 left .. 1 right, keeps fold order
+  float u = clamp((cx + 1.0) * 0.5, 0.0, 1.0);                          // 0 left .. 1 right, keeps fold order
   float oo = clamp(uOpen * 1.4 - aSeed * 0.4, 0.0, 1.0);
   float sq = smoothstep(0.0, 0.6, oo);                                  // gathering
   float eI = smoothstep(0.35, 1.0, oo);                                 // settling into the illustration

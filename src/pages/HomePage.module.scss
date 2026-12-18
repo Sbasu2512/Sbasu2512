@@ -212,9 +212,16 @@
 
 .stage[data-about-on="true"] .about { pointer-events: auto; }
 
+// Faded-out overlays are removed from the tab order and from assistive tech, not just made transparent: otherwise
+// an invisible Resume link keeps focus and Enter would navigate away unseen.
+.stage[data-card-on="false"] .cardLayer,
+.stage[data-about-on="false"] .about { visibility: hidden; }
+
 // Reduced motion: no scrubbing, so the overlays fade between their two states instead.
 .stage[data-reduce="true"] {
   .cardLayer, .about { transition: opacity 0.4s ease; }
+  // Let the fade finish before the overlay turns hidden.
+  &[data-card-on="false"] .cardLayer, &[data-about-on="false"] .about { transition: opacity 0.4s ease, visibility 0s linear 0.4s; }
 }
 
 :global([data-mode="webgl"]) {
