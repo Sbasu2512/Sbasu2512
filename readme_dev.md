@@ -10,6 +10,7 @@ npm install
 npm run dev       # http://localhost:5173
 npm run build     # production build -> dist/
 npm run preview   # serve the production build
+npm test          # unit tests (vitest) for the pure modules: portrait sampler, loader maths, point budget
 ```
 
 ## Everything comes from one file
@@ -111,17 +112,63 @@ effects from `photoShaders.ts`. Textures are sampled raw so the pixels match the
 
 | Route | Photo (`public/scenes/`) | Effects |
 |---|---|---|
-| `/` | — | Swirling accretion disc, `BlackHoleScene.tsx` |
+| `/` | `public/hero/portrait.jpg`, `public/hero/curtain.jpg` | Scroll stage: dot portrait -> navy curtain -> illustration + "Who Am I", `stage/StageScene.tsx` (see *Scroll stage* below) |
 | `/about` | `about-forest.jpg` (mirrored, as in Figma) | light rays fanning from the clearing, drifting mist, dappled leaves, dust; **tied to the soundscape** — wind gusts swell the rays and sway the foliage, bird calls flash the clearing |
 | `/work-experience` | `work-city-night.jpg` | twinkling lamps; trams, cabs and headlights streaking along the roads in both directions |
 | `/education` | `education-river.jpg` | water ripples; the sun and its glitter/haze drift between deep amber and gold — always sunset, never daylight (photographer's credit left untouched) |
 | `/projects` | `projects-taxi.jpg` | falling rain in three depths, splashes and ripples on the wet road |
 | `/skills` | `skills-gate.jpg` (Biswa Bangla Gate) | pixelated to a coarse block grid + colour quantization (retro 8-bit look); breathing sunset, drifting haze, lights running along the flyover, roundabout and carriageways, all sampled at block resolution |
-| loader | — | Star field (canvas), `StarfieldScene.tsx` |
+| loader | `public/logo-sb.svg` | Spinning SB logo in a progress ring, `Loader/Loader.tsx` (all render modes) |
 
 Photo credits and licence notes are in `LICENSES.md`. Swap a photo by replacing the
 file (same name) or changing `src` in the matching `*Scene.tsx`; pointer parallax is
 off under `prefers-reduced-motion`, which also freezes the effects.
+
+### Landing page (WebGL mode)
+
+The landing page is the hero portrait drawn as a cloud of true-colour dots, with the name / typewriter /
+icons card below it. Dots only appear in `mode === "webgl"`; gradient mode keeps the centred pill card.
+
+- **How the dots are made.** `portrait/samplePortrait.ts` (pure, unit-tested) reads the portrait's pixels,
+  drops the near-white / transparent background, and picks `pointBudget()` points (120k–250k, from the
+  viewport area) weighted toward saturated colour and luminance edges, so glasses, hair and shirt stay
+  readable. Each point keeps its pixel's colour. `stage/stageShaders.ts` animates them on the GPU: they erupt from
+  the chest (2.2 s, staggered up to 0.9 s), settle, shimmer faintly, and drift away from the pointer.
+- **Layout.** `StageScene` takes `portraitRegion` (fractions of the viewport, default `{ top: 0.1, height: 0.58 }`);
+  the portrait fits that region and the card sits just under it (`HomePage.module.scss`, scoped to
+  `[data-mode="webgl"]`).
+- **Swap the portrait.** Replace `public/hero/portrait.jpg` (any size; it is downsampled to ≤1024 px for
+  sampling). A white or transparent background is dropped automatically. If the file is missing, fails to
+  load, or has no foreground, the site falls back to the gradient themes instead of showing a blank page.
+- **Swap the logo.** `public/logo-sb.svg` is currently a *placeholder* monogram. Drop the real high-resolution
+  SB logo (SVG, or a PNG of at least 512 px renamed/pointed via `LOGO_SRC` in `Loader.tsx`) at the same path.
+- **Reduced motion.** The portrait is drawn settled (no eruption, shimmer or pointer push) and the loader does
+  not spin.
+- **Testing without a GPU.** `?render=webgl` skips the hardware check, so headless Chromium with SwiftShader
+  (`--use-angle=swiftshader --enable-unsafe-swiftshader`) can render it for screenshots.
+
+### Scroll stage (WebGL mode)
+
+In WebGL mode `/` is one fixed screen driven by scroll; there is no nav bar. Gradient mode keeps the old
+landing, About page and nav.
+
+- **Phases** (`stage/stageMath.ts`, `PHASE`, over a `SPACER_VH` = 400 vh scroll): 0-0.10 name card fades out;
+  0.10-0.40 the portrait's dots dissolve into a navy curtain of dots covering the screen; 0.40-0.80 the curtain
+  is drawn aside to the right while the illustration resolves; 0.80-1.00 the "Who Am I" copy fades in. All of it
+  is scrubbed by the scroll position and reversible.
+- **How.** One `THREE.Points` draw. Each dot holds a portrait position, a curtain position
+  (`stage/curtainCover.ts`, procedural folds) and an illustration position (sampled from
+  `public/hero/curtain.jpg`); `stageShaders.ts` mixes them from `uToCurtain` / `uOpen`, which `hooks/useStageScroll.ts`
+  derives from smoothed native scroll. The same hook sets `--stage-card` / `--stage-about` for the DOM overlays.
+- **Debug.** `?stage=<0..1>` freezes progress (use it for screenshots; wait ~10 s for the eruption to settle).
+- **Swap the illustration.** Replace `public/hero/curtain.jpg`. It is fitted fully visible, anchored right; dark
+  pixels are lifted to a luminance floor of 0.22 so they read on near-black. The Gemini sparkle mark in the
+  current file is painted over using `SPARKLE_RECT` / `SPARKLE_SOURCE_DX` in `StageScene.tsx`; remove or move
+  those for a different file.
+- **Reduced motion.** No scrubbing: the stage switches between the settled portrait and the settled
+  illustration at the halfway point (canvas dips out and back, overlays fade).
+- **Interim gap.** Work, Education, Projects and Skills have no frames yet, so WebGL mode offers no way to reach
+  them (they still work by URL and in gradient mode). Each becomes a frame in a later slice.
 
 **Sound-reactive light.** `AudioContext.getLevels()` reads an analyser that listens ahead of the
 volume control and returns `{ low, high }` (0..1; wind/rumble and bright sounds like bird calls).

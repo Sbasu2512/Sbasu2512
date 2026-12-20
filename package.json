@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "engines": {
     "node": ">=24",
@@ -28,7 +29,8 @@
     "puppeteer-core": "^25.11.0",
     "sass": "^1.79.3",
     "typescript": "^5.5.4",
-    "vite": "^5.4.6"
+    "vite": "^5.4.6",
+    "vitest": "^3.2.4"
   },
   "optionalDependencies": {
     "html2pdf.js": "^0.10.2"
